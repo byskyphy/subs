@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Subs by Skyphy</title>
+  <link rel="stylesheet" href="demo.css"> 
+  <link rel="stylesheet" href="demo_footer_animation.css">
+</head>
+<body>
+  <div class="panel-root"> 
+    
+    <div class="tab-menu"> 
+      <button class="tab-btn active" data-tab="captions" title="Import SRT, SBV, or VTT subtitle files as Box Text layers."> 
+        <img src="../assets/icons/cc.svg" alt="Captions Icon" class="tab-icon">
+        <span class="tab-text">Captions</span>
+      </button>
+      <button class="tab-btn" data-tab="json" title="using JSON files as subtitle containers"> 
+        <img src="../assets/icons/json.svg" alt="JSON Icon" class="tab-icon">
+        <span class="tab-text">JSON</span>
+      </button>
+      <button class="tab-btn" data-tab="text" title="Text layer utilities"> 
+        <img src="../assets/icons/text.svg" alt="Text Icon" class="tab-icon">
+        <span class="tab-text">Text</span>
+      </button>
+    </div>
+
+    <div id="captions" class="tab-panel active"> 
+      <button title="Import subtitles from an SRT file.">
+        <img src="../assets/icons/import.svg" alt="Import SRT Icon" class="icon">
+        <span class="button-text">Import SRT</span>
+      </button>
+      <button title="Import subtitles from an SBV file.">
+        <img src="../assets/icons/import.svg" alt="Import SBV Icon" class="icon">
+        <span class="button-text">Import SBV</span>
+      </button>
+      <button title="Import subtitles from a VTT file.">
+        <img src="../assets/icons/import.svg" alt="Import VTT Icon" class="icon">
+        <span class="button-text">Import VTT</span>
+      </button>
+    </div>
+
+    <div id="json" class="tab-panel"> 
+      <button title="Use word and sentence level SRTs to create a json (see tutorial).">
+        <img src="../assets/icons/combine.svg" alt="Combine SRTs Icon" class="icon">
+        <span class="button-text">Combine 2 SRTs to JSON</span>
+      </button>
+      <button title="Use parsed JSON to insert text layers with word markers.">
+         <img src="../assets/icons/import.svg" alt="Import JSON Icon" class="icon">
+         <span class="button-text">Import a JSON</span>
+      </button>
+      <button title="Shows previously imported JSON files (upcoming feature).">
+        <img src="../assets/icons/refresh.svg" alt="rescan project" class="icon">
+        <span class="button-text">Scan Project for JSONs</span>
+      </button>
+      <div id="jsonFilesList">
+        <p>Imported JSON list files.</p>
+      </div>
+    </div>
+
+    <div id="text" class="tab-panel"> 
+      <button title="Create a new, empty Box Text layer in the active composition.">
+        <img src="../assets/icons/add.svg" alt="Box Text Maker Icon" class="icon">
+        <span class="button-text">Create Box Text Layer</span>
+      </button>
+      <button title="Set the width and height of selected Box Text layer(s).">
+        <img src="../assets/icons/resize.svg" alt="Set Dimensions Icon" class="icon">
+        <span class="button-text">Set Box Text Dimensions</span>
+      </button>
+      <button title="Display the current width and height of selected Box Text layer(s).">
+        <img src="../assets/icons/width.svg" alt="Show Dimensions Icon" class="icon">
+        <span class="button-text">Show Box Dimensions</span>
+      </button>
+      <button title="Add layer markers based on word timings from a JSON file (requires a selected text layer and a JSON file).">
+        <img src="../assets/icons/marker.svg" alt="Apply Word Markers Icon" class="icon">
+        <span class="button-text">Apply Word Markers</span>
+      </button>
+      <button title="Apply a text animator preset (.ffx) to the selected text layer(s).">
+        <img src="../assets/icons/animation.svg" alt="Animation Icon" class="icon">
+        <span class="button-text">Apply Animator</span>
+      </button>
+    </div>
+
+    <div id="status"></div>
+
+    <footer class="panel-footer"> 
+      <span class="footer-letter">M</span><span class="footer-letter">a</span><span class="footer-letter">d</span><span class="footer-letter">e</span><span class="footer-letter">&nbsp;</span><span class="footer-letter">w</span><span class="footer-letter">i</span><span class="footer-letter">t</span><span class="footer-letter">h</span><img src="../assets/icons/heart.svg" alt="Heart Icon" class="icon"><span class="footer-letter">b</span><span class="footer-letter">y</span><span class="footer-letter">&nbsp;</span><span class="footer-letter">S</span><span class="footer-letter">k</span><span class="footer-letter">y</span><span class="footer-letter">P</span><span class="footer-letter">h</span><span class="footer-letter">y</span>
+    </footer>
+  </div>
+  <script>
+    // Minimal tab switching logic
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        // Remove active from all buttons
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        // Hide all panels
+        document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
+        // Add active to clicked button
+        this.classList.add('active');
+        // Show corresponding panel
+        const tab = this.getAttribute('data-tab');
+        document.getElementById(tab).classList.add('active');
+      });
+    });
+  </script>
+  <script src="demo_footer_animation.js"></script>
+</body>
+</html>
