@@ -1,4 +1,3 @@
-
 document.addEventListener('DOMContentLoaded', () => {
   const tabs = document.querySelectorAll('.feature-solutions .tab');
   const mediaElement = document.getElementById('solution-media');
@@ -42,5 +41,55 @@ document.addEventListener('DOMContentLoaded', () => {
       mediaElement.src = initialMediaSrc;
     }
   }
+});
+
+// --- Modal Functionality ---
+document.addEventListener('DOMContentLoaded', () => {
+    const modal = document.getElementById('subscribe-modal');
+    const openBtn = document.getElementById('open-subscribe-modal');
+    const closeBtn = document.getElementById('close-subscribe-modal');
+
+    // Function to open the modal
+    const openModal = () => {
+        if (modal) {
+            modal.style.display = 'block';
+            document.body.classList.add('modal-open'); // Prevent background scroll
+        }
+    };
+
+    // Function to close the modal
+    const closeModal = () => {
+        if (modal) {
+            modal.style.display = 'none';
+            document.body.classList.remove('modal-open'); // Allow background scroll
+        }
+    };
+
+    // Event listener for the open button
+    if (openBtn) {
+        openBtn.addEventListener('click', openModal);
+    }
+
+    // Event listener for the close button
+    if (closeBtn) {
+        closeBtn.addEventListener('click', closeModal);
+    }
+
+    // Event listener to close modal if clicked outside the content
+    if (modal) {
+        modal.addEventListener('click', (event) => {
+            // Check if the click is directly on the modal background (not the content)
+            if (event.target === modal) {
+                closeModal();
+            }
+        });
+    }
+
+    // Optional: Close modal with the Escape key
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && modal && modal.style.display === 'block') {
+            closeModal();
+        }
+    });
 });
 

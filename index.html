@@ -5,7 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Subs by Skyphy - After Effects Subtitle Plugin</title>
     <link rel="stylesheet" href="style.css">
+    <!-- Link the demo footer animation CSS -->
+    <link rel="stylesheet" href="demo/demo_footer_animation.css">
 </head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7B8N2ME1FS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-7B8N2ME1FS');
+</script>
 <body>
     <div id="root">
         <div class="page-container">
@@ -14,13 +25,18 @@
                 <div class="container">
                     <div class="nav-content">
                         <a href="#" class="logo-link">
-                            <img src="assets/icons/byskyphy-logo.gif" alt="BySkyphy Logo" class="logo-img">
-                            <span>Subs by Skyphy</span>
+                            <div class="logo-text-container">
+                                <span class="logo-main">Subs</span>
+                                <span class="logo-brand">by Skyphy</span>
+                            </div>
                         </a>
                         <div class="nav-links">
+                            <!-- Update hrefs and link text -->
                             <a href="#features" class="nav-link">Features</a>
-                            <a href="#demo" class="nav-link">Demo</a>
-                            <a href="#support" class="nav-link">Support</a>
+                            <a href="#feature-solutions" class="nav-link">Workflow</a>
+                            <a href="#word-level-animation" class="nav-link">Animation</a>
+                            <a href="#working-with-jsons" class="nav-link">JSON</a>
+                            <a href="#support" class="nav-link">Updates</a>
                         </div>
                     </div>
                 </div>
@@ -38,7 +54,7 @@
         Subtitles in <img src="assets/icons/after-effects.svg" alt="AE" class="ae-icon"/>
       </h1>
       <div class="hero-secondary hero-below">for free, forever.</div>
-      <button class="download-button hero-download">Download Now</button>
+      <button class="btn" onclick="window.location.href='#'">Download Extension</button>
       <p class="hero-sup">no logins, no trials, no ads.</p>
 
     </div>
@@ -50,7 +66,7 @@
 
                     <!-- Features Section -->
                     <section id="features" class="features-section">
-                        <h2 class="section-title">Adobe's handling of captions sucks <span style="font-family: 'Strokey', 'Tektur', Arial, sans-serif; color: hsl(var(--accent)); font-size: 1.4em;">no more</span></h2>
+                        <h2 class="section-title">Adobe's handling of captions sucks <span class="strokey-tag" style="font-size: 1.4em;">no more</span></h2>
                         <p class="feature-intro" style="text-align:center; max-width:700px; margin:0 auto 2.5rem auto; color: hsl(var(--muted-foreground)); font-size:1.15rem;">
                             No more wrestling with manual timing, clunky workarounds and paid scripts. Subs handles all the heavy lifting behind the scenes.
                         </p>
@@ -95,9 +111,8 @@
                     </section>
 
                     <!-- Importing Captions Section -->
-<section class="feature-solutions">
-  <!-- Updated title to reflect multiple features -->
-  <h2 class="section-title">Streamline Your Subtitle Workflow</h2>
+<section id="feature-solutions" class="feature-solutions">
+  <h2 class="section-title">Importing Subtitles <span class="strokey-tag" style="font-size: 1.1em;">solved</span></h2>
   <div class="split-tabs"> <!-- Two-column layout -->
     <div class="split-tabs-media">
       <!-- Media display area -->
@@ -106,7 +121,7 @@
     <!-- Vertical Tab List -->
     <div class="split-tabs-list">
       <button class="tab active" data-media="assets/icons/placeholder.svg">
-        <div class="tab-title">Importing Captions</div>
+        <div class="tab-title">Importing Captions </div>
         <div class="tab-desc">
           Import any .srt, .vtt or .sbv (Youtube) files directly into After Effects.
         </div>
@@ -129,61 +144,88 @@
 
 <!-- Word-Level Animation Section -->
 <section id="word-level-animation" class="feature-section-plain">
-  <h2 class="section-title">Word-Level Animation <span style="font-family:'Strokey', 'Tektur', Arial, sans-serif; color: hsl(var(--accent)); font-size: 1.1em;">solved</span></h2>
-  <p>Automatically create markers for each word of the text layer.</p>
-  <p>Markers show start, duration and text of each word.</p>
-  <p>Every word is animated at the right moment and speed.</p>
-  <p>It remains a text layer, so every property remains fully editable!</p>
+  <h2 class="section-title">Word-Level Animation <span class="strokey-tag" style="font-size: 1.1em;">solved</span></h2>
+  <div class="animation-banners-grid">
+    <!-- Banner 1: Auto Markers -->
+    <div class="animation-banner">
+      <img src="assets/icons/placeholder.svg" alt="Automatic Markers Illustration" class="banner-image">
+      <p class="banner-text">Automatically create markers for each word of the text layer.</p>
+    </div>
+    <!-- Banner 2: Marker Info -->
+    <div class="animation-banner">
+      <img src="assets/icons/placeholder.svg" alt="Marker Information Illustration" class="banner-image">
+      <p class="banner-text">Markers show start, duration and text of each word.</p>
+    </div>
+    <!-- Banner 3: Precise Animation -->
+    <div class="animation-banner">
+      <img src="assets/icons/placeholder.svg" alt="Precise Animation Illustration" class="banner-image">
+      <p class="banner-text">Every word is animated at the right moment and speed.</p>
+    </div>
+    <!-- Banner 4: Editable Text -->
+    <div class="animation-banner">
+      <img src="assets/icons/placeholder.svg" alt="Editable Text Layer Illustration" class="banner-image">
+      <p class="banner-text">It remains a text layer, so every property remains fully editable!</p>
+    </div>
+  </div>
 </section>
 
 <!-- Working with JSONs Section -->
 <section id="working-with-jsons" class="feature-section-plain">
-  <h2 class="section-title">Working with JSONs <span style="font-family:'Strokey', 'Tektur', Arial, sans-serif; color: hsl(var(--accent)); font-size: 1.1em;">solved</span></h2>
-  <p>JSON is a file format used everywhere, including After Effects, and AI apps.</p>
-  <p>Using JSON allows us to write word-level timings, sort words into phrases, and more.</p>
-  <p>(soon) We'll leverage JSONs to edit and dynamically update subtitle content.</p>
+  <h2 class="section-title">Working with JSONs <span class="strokey-tag" style="font-size: 1.1em;">solved</span></h2>
+  <!-- Center the introductory text -->
+  <div class="json-intro-text">
+    <p>JSON is a file format used everywhere, including After Effects, and AI apps. Using JSON allows us to write word-level timings, sort words into phrases, and more.</p>
+    (soon) We'll leverage JSONs to edit and dynamically update subtitle content.</p>
+  </div>
+  <!-- Add container for centered media -->
+  <div class="json-media-container">
+    <img src="assets/icons/placeholder.svg" alt="Working with JSONs Illustration" class="json-media-image">
+  </div>
 </section>
 
-                    <!-- Demo Section -->
-                    <section id="demo" class="demo-section">
-                        <h2 class="section-title">See How It Works</h2>
-                        <p class="demo-intro-text">Less clicking, more creating. Watch how Subs by Skyphy takes the pain out of subtitle animation.</p> <!-- Added intro text -->
-                        <!-- Placeholder for a more detailed demo video/slider -->
-                        <div class="demo-media"></div>
-                            <img src="assets/icons/placeholder.svg" alt="Full Plugin Demo" class="demo-image"/>
-                        </div>
-                    </section>
-
-                    <!-- Support/Download Section -->
+                    <!-- Download Section -->
                     <section id="support" class="support-section">
                          <div class="support-card">
-                            <h2 class="section-title-small">Grab It, It's Free.</h2>
+                            <h2 class="section-title-small">Grab it, if you like it.</h2>
                             <p class="support-text">
-                                Subs by Skyphy is free because dealing with subtitles shouldn't cost you extra. If you dig it and want to support future updates, you can chip in whatever you like. Your support keeps this thing going.
+                                Subs is free because I'm tired of watching auto-generated slop captions and seeing people pay for scripts and other subscriptions on top of CC, just because Adobe can't get it together.
+                                Leave your email if you'd like to know about updates, or just <a href="https://bento.me/byskyphy" target="_blank" class="twitter-link"> follow me</a>  on the internets.
                             </p>
-                             <p class="support-donation-info"></p>
-                                50% of all contributions are donated to the Ukrainian "Come Back Alive" foundation.
-                                <img src="assets/icons/heart.svg" alt="Heart Icon" class="heart-icon"/>
-                            </p>
-                            <button class="download-button">
-                                Download / Support (Pay What You Want)
-                            </button>
+                            <!-- Button Container -->
+                            <div class="support-buttons">
+                              <button class="btn" id="open-subscribe-modal">Subscribe</button> <!-- Corrected text and added ID for modal -->
+                              <button class="btn" onclick="window.location.href='#'">Donate</button> <!-- Corrected text -->
+                            </div>
                         </div>
                     </section>
                 </div>
             </main>
 
             <!-- Footer -->
-            <footer class="main-footer">
+            <footer class="panel-footer">
                 <div class="container">
                     <div class="footer-content">
-                        <span class="footer-text">Made with <img src="assets/icons/heart.svg" alt="Heart Icon" class="footer-icon"/> by Skyphy</span>
-                        <!-- Optional: Add social links or copyright -->
+                        <span class="footer-letter">M</span><span class="footer-letter">a</span><span class="footer-letter">d</span><span class="footer-letter">e</span><span class="footer-letter"> </span><span class="footer-letter">w</span><span class="footer-letter">i</span><span class="footer-letter">t</span><span class="footer-letter">h</span>
+                        <span class="icon-container">
+                            <img src="assets/icons/heart.svg" alt="Heart Icon" class="icon"/>
+                        </span>
+                        <span class="footer-letter">b</span><span class="footer-letter">y</span><span class="footer-letter"> </span><span class="footer-letter">S</span><span class="footer-letter">k</span><span class="footer-letter">y</span><span class="footer-letter">p</span><span class="footer-letter">h</span><span class="footer-letter">y</span>
                     </div>
                 </div>
             </footer>
+        </div> <!-- End page-container -->
+    </div> <!-- End root -->
+
+    <!-- Add Modal Structure -->
+    <div id="subscribe-modal" class="modal">
+        <div class="modal-content">
+            <button id="close-subscribe-modal" class="modal-close">&times;</button>
+            <iframe src="demo/updates.html" title="Subscribe for Updates" class="modal-iframe"></iframe>
         </div>
     </div>
+
     <script src="script.js"></script>
+    <!-- Add script tag for demo footer animation -->
+    <script src="demo/demo_footer_animation.js"></script>
 </body>
 </html>

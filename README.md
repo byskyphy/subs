@@ -1,11 +1,9 @@
-# Subs by Skyphy - Product Overview
-
-## What is Subs by Skyphy?
+# What is Subs?
 Imports subtitle files, animates each word of the text layer at the right moment and speed. Create and edit text box sizes. Total text control, minimal manual labor. 
 
 No more need for additionnal subscriptions, using uneditable presets, duplicating text layers for karaoke effects, or turning text into individual graphics.
 
-## Key Features
+# Key Features
 
 - **Use Subtitles files in Ae**
   - Supports SRT, SBV, and VTT subtitle formats.

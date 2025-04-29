@@ -1,13 +1,15 @@
 /* product_page/product_style.css */
 
-/* --- Base Styles & Variables (from style.css) --- */
+/* --- SECTION: Base Styles & Variables --- */
 @font-face {
   font-family: 'Tektur';
   src: url('assets/fonts/Tektur.ttf') format('truetype');
+  font-display: swap; /* Added for performance */
 }
 @font-face {
   font-family: 'Strokey';
   src: url('assets/fonts/Strokey.otf') format('opentype');
+  font-display: swap; /* Added for performance */
 }
 
 :root {
@@ -16,8 +18,8 @@
   --primary: 217.2 91.2% 59.8%;
   --primary-foreground: 222.2 47.4% 11.2%;
   --secondary: 217.2 32.6% 17.5%;
-  --muted: 217.2 32.6% 17.5%; /* Added from static_style */
-  --muted-foreground: 215 20.2% 65.1%; /* Added from static_style */
+  --muted: 217.2 32.6% 17.5%;
+  --muted-foreground: 215 20.2% 65.1%;
   --accent: 45 100% 60%;
   --accent-foreground: 210 40% 98%;
   --radius: 0.5rem;
@@ -58,9 +60,9 @@ img {
   display: block;
 }
 
-/* --- Navigation --- */
+/* --- SECTION: Navigation --- */
 .main-nav {
-  position: sticky; /* Sticky nav */
+  position: sticky;
   top: 0;
   width: 100%;
   z-index: 50;
@@ -88,9 +90,30 @@ img {
   text-decoration: none;
   transition: color 0.2s;
   text-shadow: var(--glow-primary);
+  align-items: center;
 }
-.logo-link:hover {
+
+/* Container for the text parts */
+.logo-text-container {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+/* Style for the main part of the logo text */
+.logo-main {
+  font-size: 1.5rem;
+}
+
+/* Style for the 'by Skyphy' part */
+.logo-brand {
+  font-family: 'Strokey', 'Tektur', Arial, sans-serif;
+  font-size: 0.8em;
+  font-weight: normal;
   color: hsl(var(--accent));
+  text-shadow: var(--glow-accent);
+  display: inline-block;
+  transform: rotate(-4deg);
 }
 
 .logo-img {
@@ -117,14 +140,14 @@ img {
   text-shadow: var(--glow-accent);
 }
 
-/* --- Main Content --- */
+/* --- SECTION: Main Content --- */
 .main-content {
   flex-grow: 1;
   padding-top: 4rem;
   padding-bottom: 4rem;
 }
 
-/* --- Sections --- */
+/* --- SECTION: General Section Styles --- */
 section {
   padding: 4rem 0;
   border-bottom: 1px solid hsl(var(--muted) / 0.3);
@@ -151,7 +174,7 @@ section:last-of-type {
   text-shadow: var(--glow-primary);
 }
 
-/* --- HERO SECTION: Two-Column Layout & Custom Text Hierarchy --- */
+/* --- SECTION: Hero --- */
 .hero-section {
   text-align: left;
   padding-bottom: 5rem;
@@ -227,12 +250,6 @@ section:last-of-type {
   letter-spacing: 0.02em;
 }
 
-.hero-download {
-  margin-top: 0.5em;
-  font-size: 1.15rem;
-  padding: 1rem 2.2rem;
-}
-
 .plugin-demo-iframe {
   width: 370px;
   height: 600px;
@@ -240,8 +257,8 @@ section:last-of-type {
   background: #fff;
   min-width: 320px;
   max-width: 100%;
-  margin-left: 0; /* Remove any default centering */
-  padding: 0; /* Ensure no extra space */
+  margin-left: 0;
+  padding: 0;
 }
 
 @media (max-width: 900px) {
@@ -274,7 +291,7 @@ section:last-of-type {
   }
 }
 
-/* --- Features Section --- */
+/* --- SECTION: Features Grid --- */
 .features-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -322,71 +339,58 @@ section:last-of-type {
 .feature-image {
   width: 100%;
   border-radius: calc(var(--radius) - 4px);
-  margin-top: auto; /* Push image to bottom if card heights vary */
+  margin-top: auto;
   border: 1px solid hsl(var(--muted) / 0.3);
 }
 
-/* --- Feature Solutions Section (Split Tabs) --- */
-.feature-solutions {
-  /* Uses default section padding */
-}
+/* --- SECTION: Feature Solutions (Split Tabs) --- */
 
 .split-tabs {
   display: flex;
-  gap: 2.5rem; /* Spacing between media and tabs */
-  align-items: flex-start; /* Align items at the top */
+  gap: 2.5rem;
+  align-items: flex-start;
 }
 
 .split-tabs-media {
-  flex: 1; /* Allow media area to take up space */
-  /* Consider adding position: sticky and top: value if needed */
+  flex: 1;
 }
 
 .split-tabs-list {
-  flex: 1; /* Allow tab list to take up space */
+  flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 1rem; /* Spacing between tabs */
+  gap: 1rem;
 }
 
 .tab {
   display: block;
   width: 100%;
-  /* Match feature-card background */
   background: linear-gradient(145deg, hsl(var(--secondary) / 0.5) 0%, hsl(var(--background) / 0.7) 100%);
-  /* Match feature-card border */
   border: 1px solid hsl(var(--primary) / 0.2);
   border-radius: var(--radius);
   padding: 1.25rem 1.5rem;
   text-align: left;
   cursor: pointer;
-  /* Add backdrop filter like feature-card */
   backdrop-filter: blur(5px);
   -webkit-backdrop-filter: blur(5px);
-  /* Keep transition */
   transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-  /* Remove left border placeholder */
-  /* border-left: 3px solid transparent; */
-  box-shadow: 0 4px 15px rgba(32, 119, 255, 0.05); /* Subtle shadow */
+  box-shadow: 0 4px 15px rgba(32, 119, 255, 0.05);
+  color: hsl(var(--foreground));
 }
 
 .tab:hover {
-  /* Similar hover to feature-card */
   transform: translateY(-3px);
   border-color: hsl(var(--primary) / 0.4);
   box-shadow: 0 6px 20px rgba(32, 119, 255, 0.1);
-  /* Optional: slightly change background on hover */
-  /* background: linear-gradient(145deg, hsl(var(--secondary) / 0.6) 0%, hsl(var(--background) / 0.8) 100%); */
+  color: hsl(var(--accent));
 }
 
 .tab.active {
-  /* Make active state more prominent */
   background: linear-gradient(145deg, hsl(var(--secondary) / 0.7) 0%, hsl(var(--background) / 0.9) 100%);
   border-color: hsl(var(--accent) / 0.6);
-  box-shadow: 0 4px 15px rgba(32, 119, 255, 0.15), /* Base shadow */
-              inset 0 0 0 1px hsl(var(--accent) / 0.5), /* Inner accent border */
-              inset 4px 0 0 0 hsl(var(--accent)); /* Left accent bar */
-  transform: translateY(-1px); /* Slight lift for active */
+  box-shadow: 0 4px 15px rgba(32, 119, 255, 0.15),
+              inset 0 0 0 1px hsl(var(--accent) / 0.5);
+  transform: translateY(-1px);
 }
 
 .tab-title {
@@ -399,8 +403,6 @@ section:last-of-type {
   color: hsl(var(--foreground));
 }
 
-/* .solved-tag styling remains inline in HTML for now */
-
 .tab-desc {
   color: hsl(var(--muted-foreground));
   font-size: 0.95rem;
@@ -408,15 +410,77 @@ section:last-of-type {
 }
 
 .tab-desc img {
-  display: inline; /* Keep as inline */
+  display: inline;
   height: 1.1em;
-  vertical-align: text-bottom; /* Align bottom of image with bottom of text */
+  vertical-align: text-bottom;
   margin: 0 0.1em;
-  /* Removed max-width, rely on height and auto width */
-  width: auto; 
+  width: auto;
 }
 
-/* Optional: Add transition to the media element */
+/* --- SECTION: Word-Level Animation Banners --- */
+.animation-banners-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.animation-banner {
+  background-color: hsl(var(--secondary) / 0.3);
+  border: 1px solid hsl(var(--muted) / 0.5);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.animation-banner:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 18px rgba(32, 119, 255, 0.1);
+  border-color: hsl(var(--primary) / 0.3);
+}
+
+.banner-image {
+  width: 100%;
+  max-width: 150px;
+  height: auto;
+  margin: 0 auto 1rem auto;
+  border-radius: calc(var(--radius) / 2);
+}
+
+.banner-text {
+  color: hsl(var(--muted-foreground));
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* --- SECTION: Working with JSONs --- */
+.json-intro-text {
+  max-width: 650px;
+  margin: 0 auto 2rem auto;
+  text-align: center;
+  color: hsl(var(--muted-foreground));
+  font-size: 1.05rem;
+}
+
+.json-intro-text p {
+  margin-bottom: 0.75rem;
+}
+
+.json-media-container {
+  max-width: 700px;
+  margin: 2rem auto 0 auto;
+}
+
+.json-media-image {
+  width: 100%;
+  border-radius: var(--radius);
+  box-shadow: 0 8px 25px rgba(32, 119, 255, 0.15);
+  border: 1px solid hsl(var(--primary) / 0.2);
+}
+
+/* --- SECTION: Solution Media Animation --- */
 .solution-media {
   transition: opacity 0.3s ease-in-out;
 }
@@ -430,7 +494,7 @@ section:last-of-type {
   to { opacity: 1; }
 }
 
-/* --- Demo Section --- */
+/* --- SECTION: Demo --- */
 .demo-media {
   max-width: 900px;
   margin: 0 auto;
@@ -444,7 +508,7 @@ section:last-of-type {
   width: 100%;
 }
 
-/* --- Support Section --- */
+/* --- SECTION: Support --- */
 .support-section {
   background: radial-gradient(ellipse at center, hsl(var(--secondary) / 0.4) 0%, transparent 70%);
 }
@@ -488,58 +552,145 @@ section:last-of-type {
   filter: drop-shadow(0 0 5px hsl(var(--accent) / 0.7));
 }
 
-.download-button {
-  padding: 0.85rem 1.5rem;
-  font-size: 1.1rem;
-  background: linear-gradient(135deg, hsl(var(--primary) / 0.8), hsl(var(--primary) / 0.6));
-  color: hsl(var(--primary-foreground));
+.support-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+
+/* --- SECTION: Utility Classes --- */
+.strokey-tag {
+  font-family: 'Strokey', 'Tektur', Arial, sans-serif;
+  color: hsl(var(--accent));
+  font-weight: normal;
+  text-shadow: var(--glow-accent);
+  display: inline-block;
+  transform: rotate(-4deg);
+  margin-left: 0.3em;
+}
+
+/* --- SECTION: Buttons --- */
+.btn {
+  padding: 1rem 2.2rem; 
+  font-size: 1.15rem; 
+  color: hsl(var(--foreground));
   border: 1px solid hsl(var(--primary) / 0.5);
   border-radius: var(--radius);
   font-family: 'Tektur', Arial, sans-serif;
   cursor: pointer;
-  box-shadow: 0 4px 15px rgba(32, 119, 255, 0.3);
   transition: all 0.2s ease;
   font-weight: 600;
+  background: linear-gradient(135deg, hsl(var(--secondary) / 0.8), hsl(var(--secondary) / 0.6));
+  box-shadow: 0 4px 15px rgba(32, 119, 255, 0.1);
+  margin-top: 0.5em; 
+  display: inline-block; 
 }
 
-.download-button:hover {
-  background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary) / 0.7));
-  color: hsl(var(--foreground));
-  box-shadow: 0 6px 20px rgba(32, 119, 255, 0.4);
+.btn:hover {
+  background: linear-gradient(135deg, hsl(var(--secondary)), hsl(var(--secondary) / 0.7));
+  color: hsl(var(--accent));
+  box-shadow: 0 6px 20px rgba(32, 119, 255, 0.2);
   transform: translateY(-2px);
 }
 
-/* --- Footer --- */
-.main-footer {
-  padding: 2rem 0;
-  border-top: 1px solid hsl(var(--muted) / 0.5);
-  background: hsl(var(--background) / 0.9);
+/* --- SECTION: Modal --- */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 100;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
 }
 
-.footer-content {
+.modal-content {
+  position: relative;
+  background-color: hsl(var(--background));
+  margin: 10% auto;
+  padding: 0;
+  border: 1px solid hsl(var(--primary) / 0.3);
+  width: 80%;
+  max-width: 600px;
+  border-radius: var(--radius);
+  box-shadow: 0 10px 30px rgba(32, 119, 255, 0.2);
+  overflow: hidden;
+}
+
+.modal-close {
+  color: hsl(var(--muted-foreground));
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 28px;
+  font-weight: bold;
+  background: none;
+  border: none;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0;
+  z-index: 101;
+}
+
+.modal-close:hover,
+.modal-close:focus {
+  color: hsl(var(--accent));
+  text-decoration: none;
+}
+
+.modal-iframe {
+  display: block;
+  width: 100%;
+  height: 450px;
+  border: none;
+}
+
+/* Prevent body scroll when modal is open */
+body.modal-open {
+  overflow: hidden;
+}
+
+/* --- SECTION: Footer --- */
+.panel-footer {
+  padding: 1.5rem 0;
+  border-top: 1px solid hsl(var(--muted) / 0.3);
   text-align: center;
-}
-
-.footer-text {
-  font-family: 'Strokey', sans-serif;
   color: hsl(var(--accent));
   font-size: 1.25rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  text-shadow: var(--glow-accent);
+  font-family: 'Strokey', sans-serif;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+  letter-spacing: -0.05em;
 }
 
-.footer-icon {
-  display: inline-block;
+.panel-footer .footer-content {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.panel-footer .icon-container {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 0.2em;
+}
+
+.panel-footer .icon {
   width: 1.2em;
   height: 1.2em;
   vertical-align: middle;
-  filter: drop-shadow(0 0 5px hsl(var(--accent) / 0.7));
+  display: inline-block;
+  padding-left: 0.4rem;
+  padding-right: 0.4rem;
+  filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.7));
 }
 
-/* --- Responsive Adjustments --- */
+/* --- SECTION: Responsive Adjustments --- */
 @media (max-width: 768px) {
   .hero-title {
     font-size: 2.8rem;
@@ -558,7 +709,7 @@ section:last-of-type {
   }
   .nav-links {
     gap: 1rem;
-    flex-wrap: wrap; /* Allow links to wrap */
+    flex-wrap: wrap;
     justify-content: center;
   }
   .main-content {
@@ -580,12 +731,12 @@ section:last-of-type {
     font-size: 1.8rem;
   }
   .features-grid {
-    grid-template-columns: 1fr; /* Stack features */
+    grid-template-columns: 1fr;
   }
   .support-card {
     padding: 1.5rem;
   }
-  .download-button {
+  .btn {
     font-size: 1rem;
     padding: 0.75rem 1.2rem;
   }
