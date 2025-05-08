@@ -8,6 +8,8 @@
     <link rel="stylesheet" href="style.css">
     <!-- Link the demo footer animation CSS -->
     <link rel="stylesheet" href="demo/demo_footer_animation.css">
+    <!-- Parent Popup CSS -->
+    <link rel="stylesheet" href="demo/css/popup.css">
 </head>
 
 <body>
@@ -44,11 +46,13 @@
     <div class="hero-left">
       <div class="hero-secondary hero-above">import, edit, animate</div>
       <h1 class="hero-title">
-        Subtitles in <img src="assets/icons/after-effects.svg" alt="AE" class="ae-icon"/>
+        Subtitles in <img src="assets/icons/after-effects.svg" alt="After Effects" class="ae-icon"/>
       </h1>
       <div class="hero-secondary hero-below">for free, forever.</div>
-      <button class="btn" onclick="window.location.href='#'">Download Extension</button>
-      <p class="hero-sup">no logins, no trials, no ads.</p>
+      <div class="hero-button-container">
+        <button class="btn" onclick="window.location.href='#'">Download Extension</button>
+        <p class="hero-sup">no logins, no trials, no ads</p>
+      </div>
 
     </div>
     <div class="hero-right">
@@ -59,8 +63,8 @@
 
                     <!-- Features Section -->
                     <section id="features" class="features-section">
-                        <h2 class="section-title">Adobe's handling of captions sucks <span class="strokey-tag" style="font-size: 1.4em;">no more</span></h2>
-                        <p class="feature-intro" style="text-align:center; max-width:700px; margin:0 auto 2.5rem auto; color: hsl(var(--muted-foreground)); font-size:1.15rem;">
+                        <h2 class="section-title">Adobe's handling of captions sucks <span class="strokey-tag">no more</span></h2>
+                        <p class="feature-intro">
                             No more wrestling with manual timing, clunky workarounds and paid scripts. Subs handles all the heavy lifting behind the scenes.
                         </p>
                         <div class="features-grid">
@@ -105,7 +109,10 @@
 
                     <!-- Importing Captions Section -->
 <section id="feature-solutions" class="feature-solutions">
-  <h2 class="section-title">Importing Subtitles <span class="strokey-tag" style="font-size: 1.1em;">solved</span></h2>
+  <h2 class="section-title">Importing Subtitles <span class="strokey-tag">solved</span></h2>
+  <p class="feature-intro">
+    Simple, automated, precise. No more guesswork or manual adjustments. 
+</p>
   <div class="split-tabs"> <!-- Two-column layout -->
     <div class="split-tabs-media">
       <!-- Media display area -->
@@ -126,9 +133,9 @@
         </div>
       </button>
       <button class="tab" data-media="assets/icons/placeholder.svg">
-        <div class="tab-title">Working with JSONs</div>
+        <div class="tab-title">Working with Box Text layers</div>
         <div class="tab-desc">
-          Combine word and phrase level subtitles for total text layer control (see my tutorial on it!)
+          Create, place and edit text boxes in the panel, in bulk.
         </div>
       </button>
     </div>
@@ -137,7 +144,7 @@
 
 <!-- Word-Level Animation Section -->
 <section id="word-level-animation" class="feature-section-plain">
-  <h2 class="section-title">Word-Level Animation <span class="strokey-tag" style="font-size: 1.1em;">solved</span></h2>
+  <h2 class="section-title">Word-Level Animation <span class="strokey-tag">solved</span></h2>
   <div class="animation-banners-grid">
     <!-- Banner 1: Auto Markers -->
     <div class="animation-banner">
@@ -164,7 +171,7 @@
 
 <!-- Working with JSONs Section -->
 <section id="working-with-jsons" class="feature-section-plain">
-  <h2 class="section-title">Working with JSONs <span class="strokey-tag" style="font-size: 1.1em;">solved</span></h2>
+  <h2 class="section-title">Working with JSONs <span class="strokey-tag">solved</span></h2>
   <!-- Center the introductory text -->
   <div class="json-intro-text">
     <p>JSON is a file format used everywhere, including After Effects, and AI apps. Using JSON allows us to write word-level timings, sort words into phrases, and more.</p>
@@ -217,6 +224,9 @@
         </div>
     </div>
 
+    <!-- Parent Popup System -->
+    <script src="demo/js/parent-popup.js"></script>
+    
     <script src="script.js"></script>
     <!-- Add script tag for demo footer animation -->
     <script src="demo/demo_footer_animation.js"></script>
