@@ -1,90 +1,144 @@
+// --- Carousel Logic for Importing Captions Section ---
 document.addEventListener('DOMContentLoaded', () => {
-  const tabs = document.querySelectorAll('.feature-solutions .tab');
-  const mediaContainer = document.querySelector('.split-tabs-media');
-  let currentMediaElement = document.getElementById('solution-media');
+  const carouselSection = document.getElementById('feature-solutions');
+  if (carouselSection) {
+    const cards = carouselSection.querySelectorAll('.carousel-card');
+    const videos = carouselSection.querySelectorAll('.feature-video');
+    const tabs = carouselSection.querySelectorAll('.carousel-tab');
+    let activeIdx = 0;
+    let carouselTimer = null;
 
-  if (!tabs.length || !mediaContainer) {
-    console.warn('Tab elements or media container not found for feature solutions.');
-    return; // Exit if essential elements aren't found
-  }
-
-  function createMediaElement(mediaType, src) {
-    // Remove existing media element
-    if (currentMediaElement) {
-      currentMediaElement.remove();
-    }
-
-    let newMediaElement;
-    
-    if (mediaType === 'video') {
-      // Create video element with autoplay attributes
-      newMediaElement = document.createElement('video');
-      newMediaElement.controls = true;
-      newMediaElement.autoplay = true;
-      newMediaElement.loop = true;
-      newMediaElement.muted = true; // Required for autoplay in most browsers
-      newMediaElement.playsInline = true;
-      newMediaElement.style.width = '100%';
-      newMediaElement.style.maxWidth = '420px';
-      newMediaElement.style.borderRadius = '0.5rem';
-      newMediaElement.style.boxShadow = '0 4px 20px rgba(32,119,255,0.12)';
-      
-      // Create source element for better browser compatibility
-      const source = document.createElement('source');
-      source.src = src;
-      source.type = `video/${src.split('.').pop()}`;
-      newMediaElement.appendChild(source);
-    } else {
-      // Default to image
-      newMediaElement = document.createElement('img');
-      newMediaElement.src = src;
-      newMediaElement.alt = 'Subtitle Workflow Demo';
-      newMediaElement.style.width = '100%';
-      newMediaElement.style.maxWidth = '420px';
-      newMediaElement.style.borderRadius = '0.5rem';
-      newMediaElement.style.boxShadow = '0 4px 20px rgba(32,119,255,0.12)';
-    }
-
-    newMediaElement.classList.add('solution-media');
-    mediaContainer.appendChild(newMediaElement);
-    currentMediaElement = newMediaElement;
-    
-    return newMediaElement;
-  }
-
-  tabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      // Don't do anything if the clicked tab is already active
-      if (tab.classList.contains('active')) {
-        return;
+    function updateCarousel(resetTimer = true) {
+      cards.forEach((card, idx) => {
+        card.classList.remove('active', 'left', 'right');
+        if (idx === activeIdx) {
+          card.classList.add('active');
+          card.style.pointerEvents = 'auto'; // Allow clicks on active card
+        } else if (idx === (activeIdx + 1) % 3) {
+          card.classList.add('right');
+          card.style.pointerEvents = 'none'; // Disable clicks on side cards
+        } else if (idx === (activeIdx + 2) % 3) {
+          card.classList.add('left');
+          card.style.pointerEvents = 'none'; // Disable clicks on side cards
+        } else {
+          card.style.pointerEvents = 'none'; // Disable clicks on other cards
+        }
+      });
+      tabs.forEach((tab, idx) => {
+        tab.classList.toggle('active', idx === activeIdx);
+      });
+      videos.forEach((video, idx) => {
+        if (idx === activeIdx) {
+          video.currentTime = 0;
+          video.play();
+        } else {
+          video.pause();
+          video.currentTime = 0;
+        }
+      });
+      if (resetTimer) {
+        resetCarouselTimer();
       }
+    }
 
-      // Remove active class from all tabs
-      tabs.forEach(t => t.classList.remove('active'));
+    function resetCarouselTimer() {
+      if (carouselTimer) clearInterval(carouselTimer);
+      carouselTimer = setInterval(() => {
+        activeIdx = (activeIdx + 1) % 3;
+        updateCarousel(false);
+      }, 10000);
+    }
 
-      // Add active class to the clicked tab
-      tab.classList.add('active');
-
-      // Get media source and type
-      const mediaSrc = tab.dataset.media;
-      const mediaType = tab.dataset.mediaType || 'image';
-
-      if (mediaSrc) {
-        createMediaElement(mediaType, mediaSrc);
-      } else {
-        console.warn('Clicked tab is missing data-media attribute.');
+    // Handle card clicks for navigation
+    cards.forEach((card, idx) => {
+      card.addEventListener('click', (e) => {
+        e.stopPropagation(); // Prevent event from bubbling up
+        
+        // If clicking on a non-active card, go directly to that card
+        if (idx !== activeIdx) {
+          activeIdx = idx;
+          updateCarousel();
+          return;
+        }
+        
+        // If clicking on active card, check click position for navigation
+        const rect = card.getBoundingClientRect();
+        const clickX = e.clientX - rect.left;
+        const cardWidth = rect.width;
+        const zoneWidth = cardWidth * 0.4; // 40% of card width on each side
+        
+        if (clickX < zoneWidth) {
+          // Clicked on left side - go to previous
+          activeIdx = (activeIdx + 2) % 3;
+        } else if (clickX > (cardWidth - zoneWidth)) {
+          // Clicked on right side - go to next
+          activeIdx = (activeIdx + 1) % 3;
+        } else {
+          // Clicked in middle - do nothing
+          return;
+        }
+        
+        updateCarousel();
+      });
+    });
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => {
+        if (idx !== activeIdx) {
+          activeIdx = idx;
+          updateCarousel();
+        }
+      });
+    });
+    document.addEventListener('keydown', e => {
+      if (!carouselSection.contains(document.activeElement)) return;
+      if (e.key === 'ArrowLeft') {
+        activeIdx = (activeIdx + 2) % 3;
+        updateCarousel();
+      } else if (e.key === 'ArrowRight') {
+        activeIdx = (activeIdx + 1) % 3;
+        updateCarousel();
       }
     });
-  });
-
-  // Initialize first tab
-  const initialActiveTab = document.querySelector('.feature-solutions .tab.active');
-  if (initialActiveTab) {
-    const mediaSrc = initialActiveTab.dataset.media;
-    const mediaType = initialActiveTab.dataset.mediaType || 'image';
-    if (mediaSrc) {
-      createMediaElement(mediaType, mediaSrc);
+    // Add click handlers for navigation overlays
+    const leftNav = carouselSection.querySelector('.left-nav');
+    const rightNav = carouselSection.querySelector('.right-nav');
+    
+    const navigateLeft = (e) => {
+      e.stopPropagation();
+      activeIdx = (activeIdx + 2) % 3; // Go to previous
+      updateCarousel();
+    };
+    
+    const navigateRight = (e) => {
+      e.stopPropagation();
+      activeIdx = (activeIdx + 1) % 3; // Go to next
+      updateCarousel();
+    };
+    
+    if (leftNav) {
+      leftNav.addEventListener('click', navigateLeft);
     }
+    
+    if (rightNav) {
+      rightNav.addEventListener('click', navigateRight);
+    }
+    
+    // Also allow clicking on the side cards to navigate
+    cards.forEach((card, idx) => {
+      card.addEventListener('click', (e) => {
+        if (card.classList.contains('left')) {
+          navigateLeft(e);
+        } else if (card.classList.contains('right')) {
+          navigateRight(e);
+        } else if (card.classList.contains('active')) {
+          // Handle click on active card if needed
+          e.stopPropagation();
+        }
+      });
+    });
+
+    // Start the timer and initialize
+    updateCarousel();
   }
 });
 
