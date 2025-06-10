@@ -882,6 +882,22 @@ section:last-of-type {
   flex-wrap: wrap;
 }
 
+/* --- SECTION: Links --- */
+.inline-link {
+  color: hsl(var(--primary));
+  text-shadow: var(--glow-primary);
+  text-decoration: none;
+  transition: all 0.2s ease;
+  position: relative;
+  cursor: pointer;
+}
+
+.inline-link:hover {
+  color: hsl(var(--accent));
+  text-shadow: var(--glow-accent);
+  transform: translateY(-1px);
+}
+
 /* --- SECTION: Utility Classes --- */
 .strokey-tag {
   font-family: 'Strokey', 'Tektur', Arial, sans-serif;
@@ -1009,6 +1025,13 @@ body.modal-open {
   padding-left: 0.4rem;
   padding-right: 0.4rem;
   filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.7));
+}
+
+/* Highlight text with accent color */
+.highlight {
+  color: hsl(var(--accent));
+  margin-top: 0.5rem;
+  display: block;
 }
 
 /* --- SECTION: Responsive Adjustments --- */
