@@ -840,16 +840,31 @@ section:last-of-type {
 /* --- SECTION: Download CTA --- */
 .download-cta {
   display: flex;
-  flex-direction: column;
+  justify-content: center;
   align-items: center;
-  text-align: center;
+  width: 100%;
+  margin-top: 0.5rem;
 }
 
-.download-version {
-  margin: 0.6rem 0 0 0;
-  font-size: 0.95rem;
-  color: hsl(var(--muted-foreground));
-  letter-spacing: 0.04em;
+.btn-with-badge {
+  position: relative;
+}
+
+.version-badge {
+  position: absolute;
+  top: -0.65rem;
+  right: -0.65rem;
+  padding: 0.15rem 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.03em;
+  color: hsl(var(--accent));
+  background: hsl(var(--background));
+  border: 1px solid hsl(var(--accent) / 0.85);
+  border-radius: 999px;
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.35);
+  pointer-events: none;
 }
 
 /* --- SECTION: Footer --- */
