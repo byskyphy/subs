@@ -1,10 +1,22 @@
 // --- Carousel Logic for Importing Captions Section ---
 document.addEventListener('DOMContentLoaded', () => {
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Pause autoplay looping videos when user prefers reduced motion
+  if (prefersReducedMotion) {
+    document.querySelectorAll('.banner-video').forEach((video) => {
+      video.removeAttribute('autoplay');
+      video.pause();
+    });
+  }
+
   const carouselSection = document.getElementById('feature-solutions');
   if (carouselSection) {
     const cards = carouselSection.querySelectorAll('.carousel-card');
     const videos = carouselSection.querySelectorAll('.feature-video');
     const tabs = carouselSection.querySelectorAll('.carousel-tab');
+    const carouselContainer = carouselSection.querySelector('.carousel-container');
+    const totalSlides = cards.length;
     let activeIdx = 0;
     let carouselTimer = null;
 
@@ -13,74 +25,81 @@ document.addEventListener('DOMContentLoaded', () => {
         card.classList.remove('active', 'left', 'right');
         if (idx === activeIdx) {
           card.classList.add('active');
-          card.style.pointerEvents = 'auto'; // Allow clicks on active card
-        } else if (idx === (activeIdx + 1) % 3) {
+        } else if (idx === (activeIdx + 1) % totalSlides) {
           card.classList.add('right');
-          card.style.pointerEvents = 'none'; // Disable clicks on side cards
-        } else if (idx === (activeIdx + 2) % 3) {
+        } else if (idx === (activeIdx + totalSlides - 1) % totalSlides) {
           card.classList.add('left');
-          card.style.pointerEvents = 'none'; // Disable clicks on side cards
-        } else {
-          card.style.pointerEvents = 'none'; // Disable clicks on other cards
         }
       });
       tabs.forEach((tab, idx) => {
-        tab.classList.toggle('active', idx === activeIdx);
+        const isActive = idx === activeIdx;
+        tab.classList.toggle('active', isActive);
+        tab.setAttribute('aria-pressed', String(isActive));
       });
       videos.forEach((video, idx) => {
         if (idx === activeIdx) {
           video.currentTime = 0;
-          video.play();
+          if (!prefersReducedMotion) {
+            const playPromise = video.play();
+            if (playPromise && typeof playPromise.catch === 'function') {
+              playPromise.catch(() => {});
+            }
+          }
         } else {
           video.pause();
           video.currentTime = 0;
         }
       });
-      if (resetTimer) {
+      if (resetTimer && !prefersReducedMotion) {
         resetCarouselTimer();
       }
     }
 
     function resetCarouselTimer() {
       if (carouselTimer) clearInterval(carouselTimer);
+      if (prefersReducedMotion) return;
       carouselTimer = setInterval(() => {
-        activeIdx = (activeIdx + 1) % 3;
+        activeIdx = (activeIdx + 1) % totalSlides;
         updateCarousel(false);
       }, 10000);
     }
 
-    // Handle card clicks for navigation
+    const navigateLeft = (e) => {
+      if (e) e.stopPropagation();
+      activeIdx = (activeIdx + totalSlides - 1) % totalSlides;
+      updateCarousel();
+    };
+
+    const navigateRight = (e) => {
+      if (e) e.stopPropagation();
+      activeIdx = (activeIdx + 1) % totalSlides;
+      updateCarousel();
+    };
+
+    // Single clean click handler for cards (side cards jump directly, active card edge-clicks navigate)
     cards.forEach((card, idx) => {
       card.addEventListener('click', (e) => {
-        e.stopPropagation(); // Prevent event from bubbling up
-        
-        // If clicking on a non-active card, go directly to that card
+        e.stopPropagation();
+
         if (idx !== activeIdx) {
           activeIdx = idx;
           updateCarousel();
           return;
         }
-        
-        // If clicking on active card, check click position for navigation
+
         const rect = card.getBoundingClientRect();
         const clickX = e.clientX - rect.left;
         const cardWidth = rect.width;
-        const zoneWidth = cardWidth * 0.4; // 40% of card width on each side
-        
+        const zoneWidth = cardWidth * 0.4;
+
         if (clickX < zoneWidth) {
-          // Clicked on left side - go to previous
-          activeIdx = (activeIdx + 2) % 3;
-        } else if (clickX > (cardWidth - zoneWidth)) {
-          // Clicked on right side - go to next
-          activeIdx = (activeIdx + 1) % 3;
-        } else {
-          // Clicked in middle - do nothing
-          return;
+          navigateLeft();
+        } else if (clickX > cardWidth - zoneWidth) {
+          navigateRight();
         }
-        
-        updateCarousel();
       });
     });
+
     tabs.forEach((tab, idx) => {
       tab.addEventListener('click', () => {
         if (idx !== activeIdx) {
@@ -89,55 +108,49 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
     });
-    document.addEventListener('keydown', e => {
+
+    document.addEventListener('keydown', (e) => {
       if (!carouselSection.contains(document.activeElement)) return;
       if (e.key === 'ArrowLeft') {
-        activeIdx = (activeIdx + 2) % 3;
-        updateCarousel();
+        navigateLeft();
       } else if (e.key === 'ArrowRight') {
-        activeIdx = (activeIdx + 1) % 3;
-        updateCarousel();
+        navigateRight();
       }
     });
-    // Add click handlers for navigation overlays
+
     const leftNav = carouselSection.querySelector('.left-nav');
     const rightNav = carouselSection.querySelector('.right-nav');
-    
-    const navigateLeft = (e) => {
-      e.stopPropagation();
-      activeIdx = (activeIdx + 2) % 3; // Go to previous
-      updateCarousel();
-    };
-    
-    const navigateRight = (e) => {
-      e.stopPropagation();
-      activeIdx = (activeIdx + 1) % 3; // Go to next
-      updateCarousel();
-    };
-    
-    if (leftNav) {
-      leftNav.addEventListener('click', navigateLeft);
-    }
-    
-    if (rightNav) {
-      rightNav.addEventListener('click', navigateRight);
-    }
-    
-    // Also allow clicking on the side cards to navigate
-    cards.forEach((card, idx) => {
-      card.addEventListener('click', (e) => {
-        if (card.classList.contains('left')) {
-          navigateLeft(e);
-        } else if (card.classList.contains('right')) {
-          navigateRight(e);
-        } else if (card.classList.contains('active')) {
-          // Handle click on active card if needed
-          e.stopPropagation();
-        }
-      });
-    });
+    if (leftNav) leftNav.addEventListener('click', navigateLeft);
+    if (rightNav) rightNav.addEventListener('click', navigateRight);
 
-    // Start the timer and initialize
+    // Touch swipe support on mobile
+    if (carouselContainer) {
+      let touchStartX = 0;
+      let touchStartY = 0;
+
+      carouselContainer.addEventListener('touchstart', (e) => {
+        if (e.changedTouches.length === 1) {
+          touchStartX = e.changedTouches[0].clientX;
+          touchStartY = e.changedTouches[0].clientY;
+        }
+      }, { passive: true });
+
+      carouselContainer.addEventListener('touchend', (e) => {
+        if (e.changedTouches.length !== 1) return;
+        const deltaX = e.changedTouches[0].clientX - touchStartX;
+        const deltaY = e.changedTouches[0].clientY - touchStartY;
+
+        // Only trigger slide change on clearly horizontal swipes
+        if (Math.abs(deltaX) > 40 && Math.abs(deltaX) > Math.abs(deltaY) * 1.2) {
+          if (deltaX < 0) {
+            navigateRight();
+          } else {
+            navigateLeft();
+          }
+        }
+      }, { passive: true });
+    }
+
     updateCarousel();
   }
 });

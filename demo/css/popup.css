@@ -1,29 +1,21 @@
 /* Parent Popup Styling - Matches Extension Design */
-/* Tektur font is loaded from the main style.css */
-@import url('../../style.css');
-
-:root {
-  --background: 222.2 84% 4.9%;
-  --foreground: 210 40% 98%;
-  --primary: 217.2 91.2% 59.8%;
-  --accent: 45 100% 60%;
-  --radius: 0.5rem;
-}
+/* Fonts and theme variables are inherited from the main style.css */
 
 #parent-popup {
+  --popup-radius: 0.5rem;
   position: fixed;
   z-index: 10000;
-  background: hsl(var(--background) / 0.98);
-  color: hsl(var(--foreground));
+  background: hsl(var(--background, 222.2 84% 4.9%) / 0.98);
+  color: hsl(var(--foreground, 210 40% 98%));
   padding: 12px 16px;
-  border-radius: var(--radius);
+  border-radius: var(--popup-radius);
   max-width: 320px;
   opacity: 0;
   transform: translateY(10px);
   transition: opacity 0.2s ease, transform 0.2s ease;
   pointer-events: none;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
-  border: 1px solid hsl(var(--primary) / 0.3);
+  border: 1px solid hsl(var(--primary, 217.2 91.2% 59.8%) / 0.3);
   font-family: 'Tektur', Arial, sans-serif;
   font-size: 0.95em;
   line-height: 1.5;

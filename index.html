@@ -4,6 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="1 click import, editing and animation of subtitles in After Effects. Built around word-level timings and non-destructive editability. For free, forever.">
+    <meta name="theme-color" content="#020817">
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Subs by SkyPhy">
+    <meta property="og:title" content="Subs by SkyPhy - Free After Effects Subtitle Extension">
+    <meta property="og:description" content="1-click import, editing, and word-level animation of subtitles in After Effects. No logins, no trials, no cards. Free, forever.">
+    <meta property="og:url" content="https://subs.byskyphy.com/">
+    <meta property="og:image" content="https://subs.byskyphy.com/assets/og-preview.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Subs by SkyPhy — Subtitles in After Effects for free, forever.">
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Subs by SkyPhy - Free After Effects Subtitle Extension">
+    <meta name="twitter:description" content="1-click import, editing, and word-level animation of subtitles in After Effects. Free, forever.">
+    <meta name="twitter:image" content="https://subs.byskyphy.com/assets/og-preview.png">
     <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
     <title>Subs by SkyPhy - After Effects Subtitle Plugin</title>
     <link rel="stylesheet" href="style.css">
@@ -48,7 +64,7 @@
       </h1>
       <div class="hero-secondary hero-below">for free, forever.</div>
       <div class="hero-button-container">
-        <button class="btn" onclick="window.location.href='https://byskyphy.com/subs-extension'">Download Extension</button>
+        <a class="btn" href="https://byskyphy.com/subs-extension">Download Extension</a>
         <p class="hero-sup">no logins, no trials, no cards</p>
       </div>
 
@@ -201,7 +217,7 @@
 
   <div class="json-intro-text">
     <p>JSON is a file format used by the coding folk to move and store data. After Effects can read it (despite an .srt being too arcane for it). Using JSON allows us to write word-level timings, sort words into phrases, and more.</p>
-    (soon) We'll leverage JSONs to edit and dynamically update subtitle content.</p>
+    <p>(soon) We'll leverage JSONs to edit and dynamically update subtitle content.</p>
   </div>
 
   <div class="youtube-embed-container">
@@ -224,13 +240,13 @@
   <div class="features-grid">
     <!-- Download Card -->
     <div class="feature-card">
-      <button class="btn" style="width: 100%;" onclick="window.location.href='https://byskyphy.com/subs-extension'">Download Extension</button>
+      <a class="btn" style="width: 100%;" href="https://byskyphy.com/subs-extension">Download Extension</a>
       <p class="feature-description">Get the latest version of Subs. No logins, no trials, no credit cards required. <br><br> Free forever.</p>
     </div>
     <!-- Newsletter Card -->
     <div class="feature-card">
       <button class="btn" style="width: 100%;" id="open-subscribe-modal">Newsletter</button>
-      <p class="feature-description">If you'd like to be notified about updates to the extension, leave your email. <br><br> Or just <a href="https://bento.me/byskyphy" target="_blank" class="inline-link">follow me</a> on the internets.</p>
+      <p class="feature-description">If you'd like to be notified about updates to the extension, leave your email. <br><br> Or just <a href="https://bento.me/byskyphy" target="_blank" rel="noopener noreferrer" class="inline-link">follow me</a> on the internets.</p>
     </div>
   </div>
 </section>
@@ -241,11 +257,11 @@
   <footer class="panel-footer">
     <div class="container">
       <div class="footer-content">
-        <span class="footer-letter">M</span><span class="footer-letter">a</span><span class="footer-letter">d</span><span class="footer-letter">e</span><span class="footer-letter"> </span><span class="footer-letter">w</span><span class="footer-letter">i</span><span class="footer-letter">t</span><span class="footer-letter">h</span>
+        <span class="footer-letter">M</span><span class="footer-letter">a</span><span class="footer-letter">d</span><span class="footer-letter">e</span><span class="footer-letter">&nbsp;</span><span class="footer-letter">w</span><span class="footer-letter">i</span><span class="footer-letter">t</span><span class="footer-letter">h</span>
         <span class="icon-container">
           <img src="assets/icons/heart.svg" alt="Heart Icon" class="icon"/>
         </span>
-        <span class="footer-letter">b</span><span class="footer-letter">y</span><span class="footer-letter"> </span><span class="footer-letter">S</span><span class="footer-letter">k</span><span class="footer-letter">y</span><span class="footer-letter">P</span><span class="footer-letter">h</span><span class="footer-letter">y</span>
+        <span class="footer-letter">b</span><span class="footer-letter">y</span><span class="footer-letter">&nbsp;</span><span class="footer-letter">S</span><span class="footer-letter">k</span><span class="footer-letter">y</span><span class="footer-letter">P</span><span class="footer-letter">h</span><span class="footer-letter">y</span>
       </div>
     </div>
   </footer>
@@ -253,9 +269,9 @@
 </div> <!-- End root -->
 
     <!-- Add Modal Structure -->
-    <div id="subscribe-modal" class="modal">
+    <div id="subscribe-modal" class="modal" role="dialog" aria-modal="true" aria-label="Subscribe for Updates">
         <div class="modal-content">
-            <button id="close-subscribe-modal" class="modal-close">&times;</button>
+            <button id="close-subscribe-modal" class="modal-close" aria-label="Close modal">&times;</button>
             <iframe src="demo/updates.html" title="Subscribe for Updates" class="modal-iframe"></iframe>
         </div>
     </div>
