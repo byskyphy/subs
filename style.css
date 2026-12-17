@@ -172,6 +172,7 @@ section:last-of-type {
 .section-title {
   font-size: 2.5rem;
   font-weight: 700;
+  line-height: 1.15;
   text-align: center;
   margin: 0 0 1rem 0;
   color: hsl(var(--primary));
@@ -358,7 +359,7 @@ section:last-of-type {
   background: linear-gradient(145deg, hsl(var(--secondary) / 0.5) 0%, hsl(var(--background) / 0.7) 100%);
   border: 1px solid hsl(var(--primary) / 0.2);
   border-radius: var(--radius);
-  padding: 1.5rem;
+  padding: 1.25rem;
   text-align: center;
   backdrop-filter: blur(5px);
   -webkit-backdrop-filter: blur(5px);
@@ -389,7 +390,7 @@ section:last-of-type {
 .feature-description {
   font-size: 0.95rem;
   color: hsl(var(--muted-foreground));
-  margin-bottom: 1.5rem;
+  margin-bottom: 0;
 }
 
 /* --- SECTION: Feature Carousel --- */
@@ -454,7 +455,8 @@ section:last-of-type {
   align-items: center;
   justify-content: center;
   border-radius: var(--radius);
-  padding: 1.5rem;
+  padding: 0.75rem;
+  box-sizing: border-box;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
   overflow: hidden;
   transition: all 0.3s ease, transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
@@ -561,7 +563,7 @@ section:last-of-type {
 .carousel-tabs-col {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 1rem;
   width: 100%;
   max-width: 100%;
   padding: 1rem 0 1rem 2rem;
@@ -569,12 +571,11 @@ section:last-of-type {
   margin-right: -1.5rem;
 }
 .carousel-tab {
-  display: block;
   width: 100%;
   background: linear-gradient(145deg, hsl(var(--secondary) / 0.3) 0%, hsl(var(--background) / 0.5) 100%);
   border: 1px solid hsl(var(--primary) / 0.2);
   border-radius: var(--radius);
-  padding: 1.5rem 1.75rem;
+  padding: 1.15rem 1.35rem;
   text-align: left;
   cursor: pointer;
   backdrop-filter: blur(5px);
@@ -588,7 +589,7 @@ section:last-of-type {
   font-size: 1.1rem;
   display: flex;
   flex-direction: column;
-  gap: 0.3em;
+  gap: 0.25em;
 }
 
 .carousel-tab:hover {
@@ -608,7 +609,7 @@ section:last-of-type {
 .carousel-tab .tab-title {
   font-size: 1.1rem;
   font-weight: 600;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.25rem;
   color: hsl(var(--foreground));
   display: inline-block;
 }
@@ -619,7 +620,7 @@ section:last-of-type {
 .carousel-tab .tab-desc {
   color: hsl(var(--muted-foreground));
   font-size: 0.95rem;
-  line-height: 1.6;
+  line-height: 1.5;
 }
 
 .carousel-tab.active .tab-desc {
@@ -631,15 +632,15 @@ section:last-of-type {
 .animation-banners-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 1.5rem;
-  margin-top: 2rem;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
 }
 
 .animation-banner {
   background-color: hsl(var(--secondary) / 0.3);
   border: 1px solid hsl(var(--muted) / 0.5);
   border-radius: var(--radius);
-  padding: 1.5rem;
+  padding: 1rem;
   text-align: center;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
@@ -741,10 +742,14 @@ section:last-of-type {
 }
 
 @media (max-width: 600px) {
+  .feature-carousel {
+    gap: 1.5rem;
+  }
+
   .carousel-container, 
   .carousel-cards {
-    width: 90vw;
-    height: 60vw;
+    width: min(88vw, 380px);
+    height: min(88vw, 380px);
     min-width: 0;
     min-height: 0;
     max-width: 100%;
@@ -752,17 +757,21 @@ section:last-of-type {
   }
   
   .carousel-card {
-    width: 90vw;
-    height: 50vw;
-    padding: 1rem;
+    width: 100%;
+    height: 100%;
+    padding: 0.5rem;
+  }
+
+  .carousel-card.active {
+    transform: scale(1) translateX(0) translateZ(0);
   }
   
   .carousel-tabs-col {
-    padding: 0 0.5rem;
+    padding: 0;
   }
   
   .carousel-tab {
-    padding: 1.1rem 1.25rem;
+    padding: 0.85rem 1rem;
   }
   
   .tab-title {
@@ -793,7 +802,8 @@ section:last-of-type {
 /* --- SECTION: Utility Classes --- */
 .strokey-tag {
   font-family: 'Strokey', 'Tektur', Arial, sans-serif;
-  font-size: 1.4em;
+  font-size: 1.3em;
+  line-height: 1;
   color: hsl(var(--accent));
   font-weight: normal;
   text-shadow: var(--glow-accent);
@@ -925,42 +935,76 @@ body.modal-open {
 /* --- SECTION: Responsive Adjustments --- */
 @media (max-width: 768px) {
   html {
-    scroll-padding-top: 8.5rem;
+    scroll-padding-top: 5.25rem;
   }
-  .hero-title {
-    font-size: 2.8rem;
+  .container {
+    padding-right: 1rem;
+    padding-left: 1rem;
   }
-  .section-title {
-    font-size: 2rem;
+  .main-nav {
+    padding: 0.4rem 0;
   }
   .nav-content {
     flex-direction: column;
     height: auto;
-    gap: 1rem;
-    padding: 1rem 0;
+    gap: 0.35rem;
+    padding: 0;
+  }
+  .logo-main {
+    font-size: 1.15rem;
+  }
+  .logo-brand {
+    font-size: 0.7em;
   }
   .nav-links {
-    gap: 1rem;
-    flex-wrap: wrap;
+    gap: 0.75rem;
+    flex-wrap: nowrap;
     justify-content: center;
   }
-  .main-content {
-    padding-top: 2rem;
+  .nav-link {
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+  .hero-title {
+    font-size: 2.5rem;
+  }
+  .section-title {
+    font-size: 1.9rem;
   }
   section {
-    padding: 3rem 0;
+    padding: 2rem 0;
+  }
+  .banner-video-container {
+    max-width: 100%;
+    margin-bottom: 0.75rem;
+  }
+  .animation-banner {
+    padding: 0.85rem;
+  }
+  .feature-card {
+    padding: 1rem;
   }
 }
 
 @media (max-width: 480px) {
   .hero-title {
-    font-size: 2.2rem;
+    font-size: 2.1rem;
   }
   .section-title {
-    font-size: 1.8rem;
+    font-size: 1.7rem;
+  }
+  .nav-links {
+    gap: 0.6rem;
+  }
+  .nav-link {
+    font-size: 0.78rem;
   }
   .features-grid {
     grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .animation-banners-grid {
+    gap: 1rem;
   }
   .btn {
     font-size: 1rem;
