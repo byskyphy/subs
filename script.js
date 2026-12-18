@@ -14,9 +14,17 @@ document.addEventListener('DOMContentLoaded', () => {
   function safePlay(video) {
     if (!video || prefersReducedMotion) return;
     loadVideo(video);
-    const playPromise = video.play();
-    if (playPromise && typeof playPromise.catch === 'function') {
-      playPromise.catch(() => {});
+    const attemptPlay = () => {
+      const playPromise = video.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {});
+      }
+    };
+    if (video.readyState >= 2) {
+      attemptPlay();
+    } else {
+      video.addEventListener('canplay', attemptPlay, { once: true });
+      attemptPlay();
     }
   }
 
@@ -181,7 +189,7 @@ document.addEventListener('DOMContentLoaded', () => {
           carouselInView = entry.isIntersecting;
           const activeVideo = videos[activeIdx];
           if (carouselInView) {
-            loadVideo(activeVideo);
+            videos.forEach((v) => loadVideo(v));
             safePlay(activeVideo);
             resetCarouselTimer();
           } else {
