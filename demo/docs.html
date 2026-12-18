@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title>Documentation - Subs by Skyphy</title>
+  <link rel="stylesheet" href="demo.css">
+  <script src="js/animatorPreview.js"></script>
+  <script src="js/profiles/animator1.js"></script>
+  <script src="js/profiles/animator2.js"></script>
+  <script src="js/profiles/animator3.js"></script>
+  <script src="js/profiles/animator4.js"></script>
+  <script src="js/profiles/animator5.js"></script>
+  <script src="js/docs.js"></script>
+  <style>
+    /* Specific styles for Docs Page */
+    body {
+      background: hsl(var(--background));
+      border-radius: 1.3rem;
+      border: 1px solid hsl(var(--primary) / 0.25);
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: hsl(var(--primary) / 0.3) transparent;
+    }
+    
+    body::-webkit-scrollbar { width: 6px; }
+    body::-webkit-scrollbar-track { background: transparent; }
+    body::-webkit-scrollbar-thumb { background-color: hsl(var(--primary) / 0.3); border-radius: 20px; }
+
+    .docs-header {
+      display: flex;
+      align-items: center;
+      padding: 1rem;
+      background: hsl(var(--background) / 0.8);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid hsl(var(--primary) / 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      gap: 1rem;
+    }
+
+    .back-btn {
+      background: hsl(var(--primary) / 0.1);
+      border: 1px solid hsl(var(--primary) / 0.2);
+      border-radius: var(--radius);
+      color: hsl(var(--foreground));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.5rem;
+      height: 2.5rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .back-btn:hover {
+      background: hsl(var(--primary) / 0.2);
+      transform: translateX(-2px);
+    }
+
+    .docs-header h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      color: hsl(var(--accent));
+      font-family: 'Tektur', Arial, sans-serif;
+    }
+
+    /* Accordion System */
+    .accordion-container {
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .accordion-item {
+      background: hsl(var(--primary) / 0.05);
+      border: 1px solid hsl(var(--primary) / 0.15);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color 0.3s;
+    }
+    
+    .accordion-item.active {
+      border-color: hsl(var(--accent) / 0.5);
+    }
+
+    .accordion-header {
+      width: 100%;
+      text-align: left;
+      padding: 1rem;
+      background: transparent;
+      border: none;
+      color: hsl(var(--accent));
+      font-size: 1.05rem;
+      font-family: 'Tektur', Arial, sans-serif;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.2s;
+    }
+
+    .accordion-header:hover {
+      background: hsl(var(--primary) / 0.1);
+    }
+
+    .accordion-header::after {
+      content: '+';
+      font-size: 1.5rem;
+      transition: transform 0.3s ease;
+      font-weight: normal;
+    }
+
+    .accordion-item.active .accordion-header::after {
+      transform: rotate(45deg);
+    }
+
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0, 1, 0, 1);
+      padding: 0 1rem;
+    }
+
+    .accordion-item.active .accordion-content {
+      max-height: 10000px;
+      transition: max-height 0.6s ease-in-out;
+      padding-bottom: 1.25rem;
+    }
+
+    /* Card System */
+    .cards-container {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-top: 0.5rem;
+    }
+
+    .doc-card {
+      background: hsl(var(--primary) / 0.07);
+      border: 1px solid hsl(var(--primary) / 0.2);
+      border-radius: var(--radius);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .doc-card h3 {
+      margin: 0;
+      color: hsl(var(--accent));
+      font-size: 1.02rem;
+      font-family: 'Tektur', Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .icon-inline {
+      width: 1.15rem;
+      height: 1.15rem;
+      opacity: 0.9;
+      flex-shrink: 0;
+    }
+
+    /* Content Typography & Elements */
+    .doc-card p {
+      font-size: 0.85rem;
+      opacity: 0.85;
+      line-height: 1.55;
+      margin: 0.25rem 0;
+    }
+
+    .doc-card ul, .doc-card ol {
+      margin: 0.25rem 0 0.5rem 0;
+      padding-left: 1.25rem;
+      font-size: 0.85rem;
+      opacity: 0.85;
+      line-height: 1.6;
+    }
+
+    .doc-card li {
+      margin-bottom: 0.3rem;
+    }
+
+    .doc-card a {
+      color: hsl(var(--accent));
+      text-decoration: underline;
+    }
+
+    .feature-meta {
+      font-size: 0.78rem;
+      opacity: 0.7;
+      margin: 0 0 0.25rem 0 !important;
+    }
+
+    .doc-tip {
+      background: hsl(var(--primary) / 0.12);
+      border-left: 3px solid hsl(var(--accent));
+      padding: 0.65rem 0.85rem;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      margin: 0.5rem 0;
+      font-size: 0.83rem;
+      line-height: 1.5;
+    }
+
+    .doc-tip strong {
+      color: hsl(var(--accent));
+    }
+
+    /* Live Animator Canvas Preview Button (Autoplaying) */
+    .anim-preview-btn {
+      width: 100%;
+      height: 56px;
+      background: #1f2029;
+      border: 1px solid #323344;
+      border-radius: var(--radius);
+      cursor: default;
+      padding: 0;
+      outline: none;
+      display: block;
+      overflow: hidden;
+      position: relative;
+      margin: 0.35rem 0;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="docs-header">
+    <button class="back-btn" onclick="window.location.href='demo.html'" title="Back to Extension">
+      <img src="../assets/icons/back.svg" alt="Back" class="icon" style="margin:0;">
+    </button>
+    <h2>Subs by Skyphy Docs</h2>
+  </div>
+
+  <div class="accordion-container">
+    
+    <!-- SECTION 1: GETTING STARTED & WORKFLOWS -->
+    <div class="accordion-item active">
+      <button class="accordion-header">1. Getting Started &amp; Workflows</button>
+      <div class="accordion-content">
+        <div class="cards-container">
+          
+          <div class="doc-card">
+            <h3>Overview</h3>
+            <p>
+              <strong>Subs by Skyphy</strong> is a text animation toolkit for After Effects designed to eliminate the tedious manual work involved in text animations.
+            </p>
+            <p>
+              It works on the principle of total editability of the source text and word-level timings + retaining total creative control + eliminating tedious repetition and Adobe's shortcomings regarding text editing and captioning workflows.
+            </p>
+            <p>
+              You have 3 categories of tools: <strong>importing text layers</strong>, <strong>editing text layers</strong>, and <strong>animating text layers</strong>. They complement each other but do not depend on one another, and you are never locked into the edits that each tool makes to your captions. An easy, non-destructive workflow is at the core of all the choices made for these scripts.
+            </p>
+            <p>
+              These choices should enable you to edit any amount of text — from 1 line to hour-long podcasts with multiple, simultaneous speakers.
+            </p>
+          </div>
+
+          <div class="doc-card">
+            <h3>Core Technical Choices</h3>
+            <p>To get the most effective results, the scripts and animators of this extension rely on a few core principles:</p>
+            <ol>
+              <li><strong>Layer markers</strong> control the start time and duration of animations for individual words.</li>
+              <li><strong>Box text</strong> enables coherent, global control of the layout across multiple text layers.</li>
+              <li><strong>Total editability:</strong> You always retain full editability of anything done to your text layers.</li>
+              <li><strong>Zero lock-in:</strong> You can use as little of the extension's features as you want, or build custom styling &amp; effects on top of the animations it creates.</li>
+            </ol>
+            <p style="font-size: 0.8rem; opacity: 0.75;">To see how little the extension needs to work, or how granular &amp; deep you can go with its features, read the documentation for each individual tool below.</p>
+          </div>
+
+          <div class="doc-card">
+            <h3>How Layer Markers Drive Text Animators</h3>
+            <p>Instead of hardcoding keyframes for every word, our animator presets read <strong>layer markers</strong>:</p>
+            <ul>
+              <li>Every marker corresponds to 1 word of the source text.*</li>
+              <li>Every marker's duration drives the ending/settling of the animation.</li>
+              <li>Every word is named using marker comments for your convenience.</li>
+            </ul>
+            <p>
+              Animations are triggered at the start time of the word markers. Your layer's in and out points are not important for the animators to work. You can place and space the markers any way you like, and leave text layers visible for as long as you need them on the comp before or after the words are animated.
+            </p>
+            <p style="font-size: 0.8rem; opacity: 0.75; font-style: italic;">
+              * The words in this context means any text separated by spaces. Including punctuation, em-dashes, etc. This requires you to control how you break down punctuation or hyphenated words — which is a bit annoying, but I found no other way to control the animation of individual words. However, adding multiple line breaks is ok — it will be treated as one space.
+            </p>
+          </div>
+
+          <div class="doc-card">
+            <h3>Using Box Text vs. Point Text</h3>
+            <p>
+              The animator presets do not strictly require Box Text to work, but because point text is a nightmare to keep consistent across multiple text layers — and because After Effects front end buttons &amp; panels are super primitive when it comes to bulk text editing, the tools of this extension were developed specifically to optimize a workflow around Box Text.
+            </p>
+            <p>As a reminder, across all Adobe applications, there are two types of text layers:</p>
+            <ul>
+              <li><strong>Point Text:</strong> Created by simply clicking with the Type tool. Text runs indefinitely in a single horizontal line unless you press Enter. If you change font size or word length, text extends off-screen.</li>
+              <li><strong>Box (Paragraph) Text:</strong> Created by dragging a rectangular bounding box with the Type tool. Text wraps automatically within the defined width and height.</li>
+            </ul>
+            <p>
+              Beyond ensuring sentences wrap cleanly within your video's title-safe margins, Box Text is far better suited for bulk editing and updating the visual layout of your subtitles on the comp and across related text layers. Box Text lets you scale and refine your layouts globally (for example, with the <strong>Set Box Text Dimensions</strong> tool) without breaking text wrapping or forcing you to adjust every single text layer by hand. There is no other practical way to manage dozens or hundreds of text layers concurrently.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 2: IMPORTING -->
+    <div class="accordion-item">
+      <button class="accordion-header">2. Importing</button>
+      <div class="accordion-content">
+        <div class="cards-container">
+          
+          <div class="doc-card">
+            <h3>A) Import Standard Subtitle Tracks (SRT, VTT, SBV)</h3>
+            <p>
+              After Effects natively lacks the ability to import subtitle or caption files directly, so this importer is here to bridge that gap. It's not the best choice for creating &amp; editing word-by-word text animations, but you have it if you need it.
+            </p>
+            <ol>
+              <li>Export a standard caption file (<code>.srt</code>, <code>.vtt</code>, or <code>.sbv</code>) from YouTube, Premiere Pro, DaVinci Resolve, or your transcription tool.</li>
+              <li>In the extension (<strong>Tabs &gt; Files</strong>), click <strong>Import SRT</strong>, <strong>Import VTT</strong>, or <strong>Import SBV</strong>.</li>
+              <li>The script prompts for your file and creates sequential Box Text layers matching each subtitle block's in-point and out-point.</li>
+              <li>Each layer is sized to comp safe margins and named after its subtitle index.</li>
+            </ol>
+            <p>
+              You can use these layers completely independently of the extension. They are standard After Effects text layers that you can format, style, and animate however you like — at least you get saved from the tedious job of creating dozens of layers and setting in/out points by hand, or using paid extensions for this basic functionality.
+            </p>
+            <div class="doc-tip">
+              <strong>Using Beyond Import:</strong> To use these layers with the extension's text animators, you will need to add word markers onto your text layers. You can do this by running the <strong>Apply Word Markers</strong> script, or by placing markers manually on the timeline (see the Apply Word Markers section for details).
+            </div>
+          </div>
+
+          <div class="doc-card">
+            <h3>B) 2-Track Premiere Pro Workflow (+ Combiner)</h3>
+            <p>
+              Created for editors who want to work entirely within Premiere Pro without context-switching between different transcription tools or external software. You can <a href="https://youtu.be/1SoU4Gc2f7w?si=Y1fT3XLzSn4JLKYM" target="_blank" rel="noopener noreferrer">watch my first video</a> for a demo of this workflow.
+            </p>
+            <p>
+              <strong>TL;DR:</strong> You edit the content and timing of captions for individual words in Premiere, duplicate that track, and merge the duplicate into full sentences/phrases. The extension has a script to combine the two into a JSON file — that file will tell the extension the text layers to create (for every sentence), and the word markers to place on them (every word's start and duration — the way you set them in Premiere).
+            </p>
+            <ol>
+              <li>In Premiere, create two subtitle tracks: Track 1 = Words (individual words with exact timings), Track 2 = Sentences/Phrases (text layers in After Effects).</li>
+              <li>Export each track as a separate <code>.srt</code> file (e.g., <code>words.srt</code> and <code>sentences.srt</code>).</li>
+              <li>In the extension (<strong>Tabs &gt; Files</strong>), click <strong>Combine 2 SRTs to JSON</strong>.</li>
+              <li>Select <code>words.srt</code> first, then select <code>sentences.srt</code>.</li>
+              <li>The script matches every word into its corresponding parent sentence block based on timestamp intervals, generating a unified <code>.json</code> file.</li>
+              <li>Import the resulting file with <strong>Import a JSON</strong> to generate sentence layers pre-populated with individual word markers.</li>
+            </ol>
+          </div>
+
+          <div class="doc-card">
+            <h3>C) Premiere's Transcript JSON Direct Import</h3>
+            <p>
+              Under the hood, this functions similarly to the 2-track workflow: it reads Premiere's raw transcript JSON export and analyzes it to split the speech into separate sentence layers in After Effects.
+            </p>
+            <p><strong>Step-by-Step Export from Premiere Pro:</strong></p>
+            <ol>
+              <li>Open the <strong>Text</strong> panel (<code>Window &gt; Text</code>) and click the <strong>Transcript</strong> tab.</li>
+              <li>Transcribe your sequence (or review the existing transcription).</li>
+              <li>Click the <strong><code>...</code></strong> (Options) icon in the upper-right corner of the Transcript panel.</li>
+              <li>Select <strong>Export &gt; Export to JSON...</strong> and save the file.</li>
+              <li>In After Effects, open the extension (<strong>Tabs &gt; Files</strong>) and click <strong>Import Pr Transcript</strong>.</li>
+              <li>Select the exported JSON file.</li>
+              <li>The script creates Box Text layers for each sentence along with word-level timings as generated by Premiere (improvements for extra precision coming soon).</li>
+            </ol>
+            <div class="doc-tip">
+              <strong>Proofread &amp; Check Timings in Premiere First:</strong> Go through your transcript in Premiere first — it's more of a hassle to edit source text and word markers in After Effects when you miss a typo or an incorrectly split word. Reminder: every space break is treated as a new word and needs a separate word marker — otherwise animation order will get desynchronized.
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 3: TEXT LAYER TOOLS -->
+    <div class="accordion-item">
+      <button class="accordion-header">3. Text Layer Tools</button>
+      <div class="accordion-content">
+        <div class="cards-container">
+          
+          <div class="doc-card">
+            <h3><img src="../assets/icons/add.svg" alt="icon" class="icon-inline"> Create Box Text Layer</h3>
+            <p class="feature-meta"><strong>Prerequisites:</strong> Active composition.</p>
+            <p>Adds a new, empty Paragraph (Box) Text layer centered in the active composition, sized to 80% comp width and 20% comp height, with anchor point centered at the top-left of the bounding box.</p>
+            <p><strong>Use Case:</strong> Quick setup for custom subtitle formatting or title cards before applying markers.</p>
+          </div>
+
+          <div class="doc-card">
+            <h3><img src="../assets/icons/resize.svg" alt="icon" class="icon-inline"> Set Box Text Dimensions</h3>
+            <p class="feature-meta"><strong>Prerequisites:</strong> One or more Box Text layers selected.</p>
+            <p>Opens an interactive dialog prompting for target <strong>Width</strong> and <strong>Height</strong> in pixels. Updates the bounding box of all selected layers simultaneously while keeping anchor point, position, and text formatting intact.</p>
+            <p><strong>Use Case:</strong> Standardize bounding box size across hundreds of imported subtitle layers so text wrapping remains consistent throughout the video.</p>
+          </div>
+
+          <div class="doc-card">
+            <h3><img src="../assets/icons/width.svg" alt="icon" class="icon-inline"> Show Box Dimensions</h3>
+            <p class="feature-meta"><strong>Prerequisites:</strong> One or more Box Text layers selected.</p>
+            <p>Inspects the selected layers and triggers a panel toast displaying the current pixel dimensions (e.g. <code>Width: 1400px, Height: 300px</code>).</p>
+          </div>
+
+          <div class="doc-card">
+            <h3><img src="../assets/icons/marker.svg" alt="icon" class="icon-inline"> Apply Word Markers</h3>
+            <p class="feature-meta"><strong>Prerequisites:</strong> At least one text layer selected.</p>
+            <p>Adds evenly spaced layer markers on the selected text layer for every word in the source text. Does not add duration to the markers, so when using animator presets, words will animate based on the expression's default/fallback duration. You can always add duration to any individual marker by Alt-dragging its edge on the timeline or double-clicking it to open marker properties.</p>
+          </div>
+
+          <div class="doc-card">
+            <h3><img src="../assets/icons/duration_set.svg" alt="icon" class="icon-inline"> Set Layer Duration</h3>
+            <p class="feature-meta"><strong>Prerequisites:</strong> One or more layers selected.</p>
+            <p>Opens a dialog allowing you to set the layer duration starting from the Current Time Indicator (CTI). Supports three modes: <strong>Seconds</strong> (fractional seconds, e.g. <code>2.5</code>), <strong>Frames</strong> (exact composition frames, e.g. <code>75</code>), or <strong>Until Timecode</strong> (extends/trims the out-point directly to a specific comp timecode).</p>
+          </div>
+
+          <div class="doc-card">
+            <h3><img src="../assets/icons/duration_copy.svg" alt="icon" class="icon-inline"> Match Layer Timing</h3>
+            <p class="feature-meta"><strong>Prerequisites:</strong> Exactly two layers selected.</p>
+            <p>Copies the <code>inPoint</code> and <code>outPoint</code> from the <strong>top selected layer</strong> and applies them to the <strong>bottom selected layer</strong>.</p>
+          </div>
+
+          <div class="doc-card">
+            <h3><img src="../assets/icons/markers.svg" alt="icon" class="icon-inline"> Copy Layer Markers</h3>
+            <p class="feature-meta"><strong>Prerequisites:</strong> At least two layers selected.</p>
+            <p>Reads all markers (time, duration, comments, parameters) from the <strong>first selected layer</strong> and duplicates them onto all other selected layers.</p>
+          </div>
+
+          <div class="doc-card">
+            <h3><img src="../assets/icons/split_layer.svg" alt="icon" class="icon-inline"> Split Text Layer</h3>
+            <p class="feature-meta"><strong>Prerequisites:</strong> Exactly one text layer selected; playhead positioned within layer at split point.</p>
+            <p>Splits the text layer at the playhead. Moves the second half directly below the first half in the timeline, maintaining chronological stacking order. Deselects both layers.</p>
+            <div class="doc-tip">
+              The script preserves all per-character formatting (fonts, fill colors, strokes, tracking, faux bold/italic). Effects and animators are retained on the second half.
+            </div>
+          </div>
+
+          <div class="doc-card">
+            <h3><img src="../assets/icons/merge_layer.svg" alt="icon" class="icon-inline"> Merge Text Layers</h3>
+            <p class="feature-meta"><strong>Prerequisites:</strong> Two or more text layers selected.</p>
+            <p>Gathers all selected text layers <strong>chronologically</strong> by <code>inPoint</code> (the earliest layer is used as the base). Copies all subsequent layers' source text, character styling, and word markers onto the base layer. Extends the base layer's <code>inPoint</code> to the earliest start time and <code>outPoint</code> to the latest end time. Deletes merged-in layers from bottom up. Leaves only the consolidated merged layer selected. Alerts if final word count does not match final marker count.</p>
+            <div class="doc-tip">
+              <strong>Note:</strong> Only the first (base) layer's animators and effects are preserved on the merged layer!
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 4: TEXT ANIMATORS -->
+    <div class="accordion-item">
+      <button class="accordion-header">4. Text Animators</button>
+      <div class="accordion-content">
+        <div class="cards-container">
+          
+          <div class="doc-card">
+            <p>
+              You can apply the provided presets to one or multiple selected text layers. The minimal requirement for these presets is having the correct amount of word markers. Marker duration is optional: all expressions within the animators include default/fallback durations. You can always move a marker, or add/edit its duration on the layer to change when an individual word starts and finishes its animation.
+            </p>
+            <p>
+              Once applied, you can change the effects of the animator's preset however you want. The 5 included presets primarily work with position, scale, and opacity properties. Adding other effects on top of those shouldn't be a problem, but I can't guarantee what will happen if you add more animators on the same text layer.
+            </p>
+          </div>
+
+          <!-- Card 1 -->
+          <div class="doc-card">
+            <h3>1. Slide &amp; Appear</h3>
+            <p><strong>Visual Style:</strong> Range-based upward slide. Words slide smoothly up into position while simultaneously fading in from transparent and settling into full scale.</p>
+            <button class="anim-preview-btn" data-animator="1" data-preset="animator1.ffx" data-autoplay="true" title="Preview"></button>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="doc-card">
+            <h3>2. Semi -Opaque, Slide Up</h3>
+            <p><strong>Visual Style:</strong> Subtle slide-up. Words are visible from the start at half opacity (<code>50%</code>), sliding slightly up and ramping to <code>100%</code> full opacity as they are spoken.</p>
+            <button class="anim-preview-btn" data-animator="2" data-preset="animator2.ffx" data-autoplay="true" title="Preview"></button>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="doc-card">
+            <h3>3. Staggered In+Out Animations x3</h3>
+            <p><strong>Visual Style:</strong> Clean word entrance with an advanced, highly customizable staggered out-animation.</p>
+            <p><strong>In-Animation:</strong> Simple and direct — words appear in place as each word marker is reached.</p>
+            <button class="anim-preview-btn" data-animator="3" data-preset="animator3.ffx" data-autoplay="true" title="Preview"></button>
+            <p><strong>Out-Animation ("Animation Trigger" Effect):</strong></p>
+            <ul>
+              <li><strong>1. Off:</strong> Text animates in and remains visible on screen (no out-animation).</li>
+              <li><strong>2. At Layer’s End:</strong> Automatically staggers all words out backward from the layer’s out-point. The trigger time is dynamically calculated from <code>Word Count &times; (Out Duration + Out Delay)</code>, so the entire text layer finishes animating out right as the layer ends.</li>
+              <li><strong>3. At First Keyframe:</strong> The out-animation begins at the exact timestamp of the first keyframe placed on this effect's opacity control track (any keyframe acts as a time trigger; the actual parameter value does not matter, only its position in time).</li>
+              <li><strong>4. In Stages (By Keyframe):</strong> Keyframes split the text layer into sequential groups based on word markers:
+                <ul>
+                  <li>The first keyframe animates out only words whose markers lie <em>to the left</em> (before) that keyframe.</li>
+                  <li>The next group of words remains visible until the next keyframe is reached.</li>
+                  <li>After the last keyframe on the layer, all remaining words animate out to completion.</li>
+                </ul>
+              </li>
+            </ul>
+            <p><strong>Effect Controls Sliders:</strong> <code>In Position</code>, <code>Out Position</code>, <code>Out Delay</code>, and <code>Out Duration</code>.</p>
+            <div class="doc-tip">
+              <strong>Tips for Mastering Animator 3:</strong> Getting a smooth feel requires balancing Out Duration, Out Delay, and the Layer’s Out-Point.<br>
+              • <em>Give it Enough Runway:</em> In <em>At Layer’s End</em> mode, if the text layer is too short, there won't be enough time for all words to stagger out before the layer cuts off. Simply extend the layer's duration (e.g. via Set Layer Duration).<br>
+              • <em>Extended Screen Time:</em> Once animated in, the text layer can remain visible as long as you want — the entrance animation only cares about word markers, while the exit is driven independently by your chosen trigger mode.
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="doc-card">
+            <h3>4. Slide In With Rotating Characters</h3>
+            <p><strong>Visual Style:</strong> Directional slide with character-level rotation and tracking expansion. Words slide in from right to left while individual letters briefly rotate and lock into position.</p>
+            <button class="anim-preview-btn" data-animator="4" data-preset="animator4.ffx" data-autoplay="true" title="Preview"></button>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="doc-card">
+            <h3>5. Scale &amp; Lift Current Word</h3>
+            <p><strong>Visual Style:</strong> The "Karaoke / Pop" effect. The currently spoken word jumps upward, scales up with emphasis, and then snaps back down as the speaker moves to the next word.</p>
+            <button class="anim-preview-btn" data-animator="5" data-preset="animator5.ffx" data-autoplay="true" title="Preview"></button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 5: TROUBLESHOOTING & CRITICAL CONSTRAINTS -->
+    <div class="accordion-item">
+      <button class="accordion-header">5. Troubleshooting &amp; Critical Constraints</button>
+      <div class="accordion-content">
+        <div class="cards-container">
+          
+          <div class="doc-card">
+            <h3>Why are animators animating the wrong words or getting out of sync?</h3>
+            <p>This is almost always caused by one of two issues:</p>
+            <ol>
+              <li>
+                <strong>A Disconnect Between Words and Markers:</strong>
+                Animators evaluate source text's word index against marker index (order in the sequence). If there is a loose word, missing marker, or a standalone punctuation mark with spaces around it (e.g. <code>"cool , right"</code> counting as three words), every subsequent word will be desynchronized.
+              </li>
+              <li>
+                <strong>Staggered Marker &amp; Layer Durations:</strong>
+                Animators rely on marker durations to calculate how long each word's animation takes. If your markers do not have durations set, or if the durations are too short/overlapping for staggered transitions, words can feel abrupt or misaligned. Even when your timings are correct, you can often find yourself in a situation where super-optimized word timings aren't looking good on screen — so be ready to let go of super-strict timings and adjust marker starts &amp; ends manually to make it look good visually.
+              </li>
+            </ol>
+            <p>
+              <strong>How to find the culprit:</strong> Scrub through your timeline slowly while watching both the animated text and the layer markers. As long as they match, keep scrubbing. The exact moment the highlight jumps to the wrong word reveals where the count desynchronized — the word right at that point is what needs fixing (e.g. removing a stray space or adding a missing marker).
+            </p>
+            <div class="doc-tip">
+              <strong>Special Note for Animator 3 (Staggered In+Out Animations):</strong> This preset relies heavily on default animation durations to calculate when and how each word fades out. If your <strong>text layer</strong> itself is too short, there won't be enough runway before the layer's out-point for the staggered exit animation to execute properly. If words cut off before staggering out, simply extend the duration of the text layer (e.g. using <strong>Set Layer Duration</strong>).
+            </div>
+          </div>
+
+          <div class="doc-card">
+            <h3>1. Word Count vs. Marker Count Mismatches</h3>
+            <ul>
+              <li><strong>The Rule:</strong> Every word must have exactly one corresponding layer marker.</li>
+              <li><strong>The Problem:</strong> If a text layer contains 8 words, but only has 6 markers (e.g. because text was manually edited after importing), the animation order will get out of sync, and words 7 and 8 will animate simultaneously after the last word marker.</li>
+              <li><strong>Best Practice:</strong> Proofread and prepare your subtitles and transcripts as much as you can before bringing them into After Effects. You can, of course, edit source text and markers at any moment — and the extension provides tools for editing text layers — but upfront preparation is much faster than fixing misalignments later.</li>
+            </ul>
+            <p style="font-size: 0.8rem; opacity: 0.75; font-style: italic;">
+              * Strictly speaking, you don't even need to sync marker comment text with the actual word that is spoken — the comments/names are added just for your convenience. They're helpful in bigger projects, but for editing existing layers you can just focus on putting the markers in the right place, and having the right amount of them.
+            </p>
+          </div>
+
+          <div class="doc-card">
+            <h3>2. Whitespace and Punctuation Tokenization</h3>
+            <p>In After Effects expression selectors, "Words" are determined strictly by whitespace characters (<code>\s</code>).</p>
+            <ul>
+              <li><strong>Punctuation attached to words:</strong> <code>"Pookie!"</code> is counted as one word (Correct).</li>
+              <li><strong>Punctuation separated by spaces:</strong> <code>"Ding Dong Pookie !"</code> is counted as <strong>four</strong> words. The exclamation mark "steals" a marker and desynchronizes all subsequent words!</li>
+              <li><strong>Guideline:</strong> Either ensure punctuation marks are attached to adjacent words without stray spaces, or add extra markers for standalone punctuation marks (even without duration).</li>
+            </ul>
+          </div>
+
+          <div class="doc-card">
+            <h3>3. Marker Durations</h3>
+            <ul>
+              <li>Layer markers must have a <strong>time</strong> (start). They don't <em>strictly</em> need a <strong>duration</strong> / end time of words — that is set manually or imported from a subtitle/transcript file.</li>
+              <li>The 5 Animator presets utilize the duration to change how long the word is being animated from its start to its end state. Shorter words will move quicker, and longer words will move slower. But this is calculated on the word markers, not the amount of letters in that word!</li>
+            </ul>
+            <p>
+              In a practical sense, this means that if someone says 10 short words quickly, synching your animation to precise timings of each word will not look smooth. At that point, it is your choice whether to keep the animation strictly locked to the rhythm of speech or to make a stylistic choice to set the starts &amp; durations of markers the way that will make the animation look better.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Status Toast for feedback -->
+  <div id="status" style="position: fixed; bottom: 0; left: 0; right: 0; width: 100%; max-width: none; margin: 0; background: hsl(var(--background) / 0.95); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid hsl(var(--accent) / 0.5); text-align: left; padding: 0.85rem 3rem 0.85rem 1rem; z-index: 50; color: hsl(var(--foreground)); font-size: 0.95em; line-height: 1.4; pointer-events: auto; min-height: 3rem; transform: translateY(100%); transition: transform 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);"></div>
+
+  <script>
+    // Accordion Logic with canvas resize recalibration
+    document.querySelectorAll('.accordion-header').forEach(button => {
+      button.addEventListener('click', () => {
+        const item = button.parentElement;
+        item.classList.toggle('active');
+        if (item.classList.contains('active') && window.AnimatorPreview) {
+          setTimeout(() => {
+            window.dispatchEvent(new Event('resize'));
+          }, 60);
+          setTimeout(() => {
+            window.dispatchEvent(new Event('resize'));
+          }, 250);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

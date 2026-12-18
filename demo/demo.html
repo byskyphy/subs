@@ -1,109 +1,162 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Subs by Skyphy</title>
-  <link rel="stylesheet" href="demo.css"> 
+  <title>Subs by SkyPhy</title>
+  <link rel="stylesheet" href="demo.css">
   <link rel="stylesheet" href="demo_footer_animation.css">
-  <style>
-    /* Ensure the panel takes full height */
-    html, body {
-      height: 100%;
-      margin: 0;
-      padding: 0;
-      overflow: hidden;
-    }
-    .panel-root {
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-    }
-  </style>
+  <script src="js/animatorPreview.js"></script>
+  <script src="js/profiles/animator1.js"></script>
+  <script src="js/profiles/animator2.js"></script>
+  <script src="js/profiles/animator3.js"></script>
+  <script src="js/profiles/animator4.js"></script>
+  <script src="js/profiles/animator5.js"></script>
+  <script src="js/demo-controls.js"></script>
+  <script src="demo_footer_animation.js"></script>
 </head>
+
 <body>
-  <div class="panel-root"> 
-    
-    <div class="tab-menu"> 
-      <button class="tab-btn active" data-tab="captions" title="Import SRT, SBV, or VTT subtitle files as Box Text layers."> 
-        <img src="../assets/icons/cc.svg" alt="Captions Icon" class="tab-icon">
-        <span class="tab-text">Captions</span>
+  <div class="panel-root">
+
+    <div class="tab-menu">
+      <button class="tab-btn active" data-tab="files"
+        title="Import subtitles (SRT, SBV, VTT, JSON) and manage projects.">
+        <img src="../assets/icons/cc.svg" alt="Files Icon" class="tab-icon">
+        <span class="tab-text">Files</span>
       </button>
-      <button class="tab-btn" data-tab="json" title="using JSON files as subtitle containers"> 
-        <img src="../assets/icons/json.svg" alt="JSON Icon" class="tab-icon">
-        <span class="tab-text">JSON</span>
-      </button>
-      <button class="tab-btn" data-tab="text" title="Text layer utilities"> 
+      <button class="tab-btn" data-tab="text" title="Text layer utilities">
         <img src="../assets/icons/text.svg" alt="Text Icon" class="tab-icon">
         <span class="tab-text">Text</span>
       </button>
+      <button class="tab-btn" data-tab="animate" title="Apply text animation presets.">
+        <img src="../assets/icons/animation.svg" alt="Animate Icon" class="tab-icon">
+        <span class="tab-text">Animate</span>
+      </button>
     </div>
 
-    <div id="captions" class="tab-panel active"> 
-      <button title="Import subtitles from an SRT file.">
+    <div id="files" class="tab-panel active">
+      <button id="importSrtBtn" title="Import subtitles from an SRT file.">
         <img src="../assets/icons/import.svg" alt="Import SRT Icon" class="icon">
         <span class="button-text">Import SRT</span>
       </button>
-      <button title="Import subtitles from an SBV file.">
+      <button id="importSbvBtn" title="Import subtitles from an SBV file.">
         <img src="../assets/icons/import.svg" alt="Import SBV Icon" class="icon">
         <span class="button-text">Import SBV</span>
       </button>
-      <button title="Import subtitles from a VTT file.">
+      <button id="importVttBtn" title="Import subtitles from a VTT file.">
         <img src="../assets/icons/import.svg" alt="Import VTT Icon" class="icon">
         <span class="button-text">Import VTT</span>
       </button>
-    </div>
-
-    <div id="json" class="tab-panel"> 
-      <button title="Use word and sentence level SRTs to create a json (see tutorial).">
+      <button id="importerBtn" title="Use parsed JSON to insert text layers with word markers.">
+        <img src="../assets/icons/import.svg" alt="Import JSON Icon" class="icon">
+        <span class="button-text">Import a JSON</span>
+      </button>
+      <button id="importPrTranscriptBtn" title="Import a Premiere Pro Audio Transcript JSON to create text layers.">
+        <img src="../assets/icons/import.svg" alt="Import PR JSON Icon" class="icon">
+        <span class="button-text">Import Pr Transcript</span>
+      </button>
+      <button id="combineSrtsBtn" title="Use word and sentence level SRTs to create a json (see tutorial).">
         <img src="../assets/icons/combine.svg" alt="Combine SRTs Icon" class="icon">
         <span class="button-text">Combine 2 SRTs to JSON</span>
       </button>
-      <button title="Use parsed JSON to insert text layers with word markers.">
-         <img src="../assets/icons/import.svg" alt="Import JSON Icon" class="icon">
-         <span class="button-text">Import a JSON</span>
-      </button>
-      <button title="Shows previously imported JSON files (upcoming feature).">
-        <img src="../assets/icons/refresh.svg" alt="rescan project" class="icon">
-        <span class="button-text">Scan Project for JSONs</span>
-      </button>
-      <div id="jsonFilesList">
-        <p>Imported JSON list files.</p>
-      </div>
     </div>
 
-    <div id="text" class="tab-panel"> 
-      <button title="Create a new, empty Box Text layer in the active composition.">
+    <div id="animate" class="tab-panel">
+      <button id="animatorBtn" data-animator="1" title="1. Slide &amp; Appear: Range based animator, words slide up w/ opacity and scaling.">
+        <span class="animator-number">1</span>
+        <span class="button-text">Slide &amp; Appear</span>
+      </button>
+      <button id="animatorBtn2" data-animator="2" title="2. Semi -Opaque, Slide Up: Visible words that slightly slide up into position.">
+        <span class="animator-number">2</span>
+        <span class="button-text">Semi -Opaque, Slide Up</span>
+      </button>
+      <button id="animatorBtn3" data-animator="3" title="3. Staggered In+Out Animations x3: In &amp; Out animation w/ controllers for in &amp; out positions.">
+        <span class="animator-number">3</span>
+        <span class="button-text">Staggered In+Out Animations x3</span>
+      </button>
+      <button id="animatorBtn4" data-animator="4" title="4. Slide In With Rotating Characters: Words slide in R-&gt;L and individual characters animate.">
+        <span class="animator-number">4</span>
+        <span class="button-text">Slide In With Rotating Characters</span>
+      </button>
+      <button id="animatorBtn5" data-animator="5" title="5. Scale &amp; Lift Current Word: Karaoke Effect, words jump &amp; scale up.">
+        <span class="animator-number">5</span>
+        <span class="button-text">Scale &amp; Lift Current Word</span>
+      </button>
+    </div>
+
+    <div id="text" class="tab-panel">
+      <button id="boxTextMakerBtn" title="Create a new, empty Box Text layer in the active composition.">
         <img src="../assets/icons/add.svg" alt="Box Text Maker Icon" class="icon">
         <span class="button-text">Create Box Text Layer</span>
       </button>
-      <button title="Set the width and height of selected Box Text layer(s).">
+      <button id="setDimensionsBtn" title="Set the width and height of selected Box Text layer(s).">
         <img src="../assets/icons/resize.svg" alt="Set Dimensions Icon" class="icon">
         <span class="button-text">Set Box Text Dimensions</span>
       </button>
-      <button title="Display the current width and height of selected Box Text layer(s).">
+      <button id="showDimensionsBtn" title="Display the current width and height of selected Box Text layer(s).">
         <img src="../assets/icons/width.svg" alt="Show Dimensions Icon" class="icon">
         <span class="button-text">Show Box Dimensions</span>
       </button>
-      <button title="Add layer markers based on word timings from a JSON file (requires a selected text layer and a JSON file).">
+      <button id="applyWordMarkersBtn" class="action-button"
+        title="Add layer markers based on word timings from a JSON file (requires a selected text layer and a JSON file).">
         <img src="../assets/icons/marker.svg" alt="Apply Word Markers Icon" class="icon">
         <span class="button-text">Apply Word Markers</span>
       </button>
-      <button title="Apply a text animator preset (.ffx) to the selected text layer(s).">
-        <img src="../assets/icons/animation.svg" alt="Animation Icon" class="icon">
-        <span class="button-text">Apply Animator</span>
+      <button id="setLayerDurationBtn" class="action-button"
+        title="Set duration of selected layer(s) starting from the current time.">
+        <img src="../assets/icons/duration_set.svg" alt="Set Duration Icon" class="icon">
+        <span class="button-text">Set Layer Duration</span>
+      </button>
+      <button id="durationCopyPasteBtn" class="action-button"
+        title="Match the timing (in/out points) of the bottom layer to the top layer.">
+        <img src="../assets/icons/duration_copy.svg" alt="Match Timing Icon" class="icon">
+        <span class="button-text">Match Layer Timing</span>
+      </button>
+      <button id="markersCopyPasteBtn" class="action-button"
+        title="Copy all markers from the first selected layer to all other selected layers.">
+        <img src="../assets/icons/markers.svg" alt="Copy Markers Icon" class="icon">
+        <span class="button-text">Copy Layer Markers</span>
+      </button>
+      <button id="textLayerSplitBtn" class="action-button"
+        title="Split a text layer at the playhead and automatically distribute the words based on the layer markers.">
+        <img src="../assets/icons/split_layer.svg" alt="Split Layer Icon" class="icon">
+        <span class="button-text">Split Text Layer</span>
+      </button>
+      <button id="textLayerMergeBtn" class="action-button"
+        title="Merge selected text layers in chronological order, concatenating text and markers while preserving styles.">
+        <img src="../assets/icons/merge_layer.svg" alt="Merge Layer Icon" class="icon">
+        <span class="button-text">Merge Text Layers</span>
       </button>
     </div>
 
-    <!-- Status div for maintaining space between content and footer -->
-    <div id="status"></div>
+    <div id="status">
+      <div id="statusContent"></div>
+      <div id="statusPreviewArea">
+        <span id="statusPreviewBadge" class="animator-number">1</span>
+        <canvas id="statusCanvas"></canvas>
+      </div>
+    </div>
 
-    <footer class="panel-footer"> 
-      <span class="footer-letter">M</span><span class="footer-letter">a</span><span class="footer-letter">d</span><span class="footer-letter">e</span><span class="footer-letter">&nbsp;</span><span class="footer-letter">w</span><span class="footer-letter">i</span><span class="footer-letter">t</span><span class="footer-letter">h</span><img src="../assets/icons/heart.svg" alt="Heart Icon" class="icon"><span class="footer-letter">b</span><span class="footer-letter">y</span><span class="footer-letter">&nbsp;</span><span class="footer-letter">S</span><span class="footer-letter">k</span><span class="footer-letter">y</span><span class="footer-letter">P</span><span class="footer-letter">h</span><span class="footer-letter">y</span>
+    <footer class="panel-footer">
+      <a href="docs.html" title="View Documentation" class="footer-icon-left">
+        <img src="../assets/icons/docs.svg" alt="Docs Icon" style="width: 1.2rem; height: 1.2rem; filter: drop-shadow(0 0 4px rgba(255,255,255,0.5));">
+      </a>
+
+      <span class="footer-letter">M</span><span class="footer-letter">a</span><span class="footer-letter">d</span><span
+        class="footer-letter">e</span><span class="footer-letter">&nbsp;</span><span class="footer-letter">w</span><span
+        class="footer-letter">i</span><span class="footer-letter">t</span><span class="footer-letter">h</span><img
+        src="../assets/icons/heart.svg" alt="Heart Icon" class="icon"><span class="footer-letter">b</span><span
+        class="footer-letter">y</span><span class="footer-letter">&nbsp;</span><span class="footer-letter">S</span><span
+        class="footer-letter">k</span><span class="footer-letter">y</span><span class="footer-letter">P</span><span
+        class="footer-letter">h</span><span class="footer-letter">y</span>
+
+      <a href="#" title="Check for Updates" class="footer-icon-right">
+        <img src="../assets/icons/refresh.svg" alt="Update Icon" style="width: 1.2rem; height: 1.2rem; filter: drop-shadow(0 0 4px rgba(255,255,255,0.5));">
+      </a>
     </footer>
   </div>
-  <!-- Include the new JavaScript files -->
-  <script src="js/demo-controls.js"></script>
-  <script src="demo_footer_animation.js"></script>
 </body>
+
 </html>
