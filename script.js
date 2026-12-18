@@ -5,6 +5,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function loadVideo(video) {
     if (!video || !video.dataset.src) return false;
+    video.preload = 'auto';
+    video.muted = true;
+    video.playsInline = true;
     video.src = video.dataset.src;
     delete video.dataset.src;
     video.load();
@@ -12,8 +15,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function safePlay(video) {
-    if (!video || prefersReducedMotion) return;
+    if (!video) return;
     loadVideo(video);
+    video.muted = true;
     const attemptPlay = () => {
       const playPromise = video.play();
       if (playPromise && typeof playPromise.catch === 'function') {
