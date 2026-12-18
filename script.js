@@ -1,15 +1,26 @@
-// --- Carousel Logic for Importing Captions Section ---
+// --- Lazy Video Loading, Carousel Logic & YouTube Facade ---
 document.addEventListener('DOMContentLoaded', () => {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const supportsIO = 'IntersectionObserver' in window;
 
-  // Pause autoplay looping videos when user prefers reduced motion
-  if (prefersReducedMotion) {
-    document.querySelectorAll('.banner-video').forEach((video) => {
-      video.removeAttribute('autoplay');
-      video.pause();
-    });
+  function loadVideo(video) {
+    if (!video || !video.dataset.src) return false;
+    video.src = video.dataset.src;
+    delete video.dataset.src;
+    video.load();
+    return true;
   }
 
+  function safePlay(video) {
+    if (!video || prefersReducedMotion) return;
+    loadVideo(video);
+    const playPromise = video.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {});
+    }
+  }
+
+  // --- 1. Importing Captions Video Carousel ---
   const carouselSection = document.getElementById('feature-solutions');
   if (carouselSection) {
     const cards = carouselSection.querySelectorAll('.carousel-card');
@@ -19,6 +30,23 @@ document.addEventListener('DOMContentLoaded', () => {
     const totalSlides = cards.length;
     let activeIdx = 0;
     let carouselTimer = null;
+    let carouselInView = !supportsIO;
+
+    function stopCarouselTimer() {
+      if (carouselTimer) {
+        clearInterval(carouselTimer);
+        carouselTimer = null;
+      }
+    }
+
+    function resetCarouselTimer() {
+      stopCarouselTimer();
+      if (prefersReducedMotion || !carouselInView) return;
+      carouselTimer = setInterval(() => {
+        activeIdx = (activeIdx + 1) % totalSlides;
+        updateCarousel(false);
+      }, 10000);
+    }
 
     function updateCarousel(resetTimer = true) {
       cards.forEach((card, idx) => {
@@ -31,48 +59,42 @@ document.addEventListener('DOMContentLoaded', () => {
           card.classList.add('left');
         }
       });
+
       tabs.forEach((tab, idx) => {
         const isActive = idx === activeIdx;
         tab.classList.toggle('active', isActive);
         tab.setAttribute('aria-pressed', String(isActive));
       });
+
       videos.forEach((video, idx) => {
         if (idx === activeIdx) {
-          video.currentTime = 0;
-          if (!prefersReducedMotion) {
-            const playPromise = video.play();
-            if (playPromise && typeof playPromise.catch === 'function') {
-              playPromise.catch(() => {});
-            }
+          if (carouselInView) {
+            loadVideo(video);
+            video.currentTime = 0;
+            safePlay(video);
           }
         } else {
-          video.pause();
-          video.currentTime = 0;
+          if (!video.paused) video.pause();
+          if (video.readyState > 0) video.currentTime = 0;
         }
       });
-      if (resetTimer && !prefersReducedMotion) {
+
+      if (resetTimer) {
         resetCarouselTimer();
       }
-    }
-
-    function resetCarouselTimer() {
-      if (carouselTimer) clearInterval(carouselTimer);
-      if (prefersReducedMotion) return;
-      carouselTimer = setInterval(() => {
-        activeIdx = (activeIdx + 1) % totalSlides;
-        updateCarousel(false);
-      }, 10000);
     }
 
     const navigateLeft = (e) => {
       if (e) e.stopPropagation();
       activeIdx = (activeIdx + totalSlides - 1) % totalSlides;
+      carouselInView = true;
       updateCarousel();
     };
 
     const navigateRight = (e) => {
       if (e) e.stopPropagation();
       activeIdx = (activeIdx + 1) % totalSlides;
+      carouselInView = true;
       updateCarousel();
     };
 
@@ -83,6 +105,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (idx !== activeIdx) {
           activeIdx = idx;
+          carouselInView = true;
           updateCarousel();
           return;
         }
@@ -104,6 +127,7 @@ document.addEventListener('DOMContentLoaded', () => {
       tab.addEventListener('click', () => {
         if (idx !== activeIdx) {
           activeIdx = idx;
+          carouselInView = true;
           updateCarousel();
         }
       });
@@ -140,7 +164,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const deltaX = e.changedTouches[0].clientX - touchStartX;
         const deltaY = e.changedTouches[0].clientY - touchStartY;
 
-        // Only trigger slide change on clearly horizontal swipes
         if (Math.abs(deltaX) > 40 && Math.abs(deltaX) > Math.abs(deltaY) * 1.2) {
           if (deltaX < 0) {
             navigateRight();
@@ -151,7 +174,69 @@ document.addEventListener('DOMContentLoaded', () => {
       }, { passive: true });
     }
 
-    updateCarousel();
-  }
-});
+    // Observe carousel visibility so videos only load & play when scrolled into view
+    if (supportsIO) {
+      const carouselObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          carouselInView = entry.isIntersecting;
+          const activeVideo = videos[activeIdx];
+          if (carouselInView) {
+            loadVideo(activeVideo);
+            safePlay(activeVideo);
+            resetCarouselTimer();
+          } else {
+            stopCarouselTimer();
+            videos.forEach((v) => {
+              if (!v.paused) v.pause();
+            });
+          }
+        });
+      }, { rootMargin: '250px 0px', threshold: 0.05 });
 
+      carouselObserver.observe(carouselSection);
+    }
+
+    updateCarousel(false);
+  }
+
+  // --- 2. Word-Level Animation Banner Videos (Lazy Load + Viewport Play/Pause) ---
+  const bannerVideos = document.querySelectorAll('.banner-video');
+  if (bannerVideos.length > 0) {
+    if (supportsIO) {
+      const bannerObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          const video = entry.target;
+          if (entry.isIntersecting) {
+            loadVideo(video);
+            safePlay(video);
+          } else if (!video.paused) {
+            video.pause();
+          }
+        });
+      }, { rootMargin: '200px 0px', threshold: 0.05 });
+
+      bannerVideos.forEach((video) => bannerObserver.observe(video));
+    } else {
+      bannerVideos.forEach((video) => {
+        loadVideo(video);
+        safePlay(video);
+      });
+    }
+  }
+
+  // --- 3. Lightweight Click-to-Load YouTube Facade ---
+  document.querySelectorAll('.youtube-facade').forEach((facade) => {
+    facade.addEventListener('click', () => {
+      const videoId = facade.dataset.videoId;
+      if (!videoId) return;
+
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
+      iframe.title = 'YouTube video player';
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      iframe.allowFullscreen = true;
+
+      facade.replaceWith(iframe);
+    });
+  });
+});

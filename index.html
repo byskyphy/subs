@@ -22,7 +22,7 @@
     <meta name="twitter:image" content="https://subs.byskyphy.com/assets/og-preview.png">
     <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
     <title>Subs by SkyPhy - After Effects Subtitle Plugin</title>
-    <link rel="stylesheet" href="style.css?v=2">
+    <link rel="stylesheet" href="style.css?v=3">
     <link rel="stylesheet" href="demo/demo_footer_animation.css">
 </head>
 
@@ -129,13 +129,13 @@
     <div class="carousel-container">
       <div class="carousel-cards">
         <div class="carousel-card card1 active" data-idx="0" tabindex="0">
-          <video class="feature-video" src="assets/video/import_srt.mp4" preload="auto" playsinline muted></video>
+          <video class="feature-video" data-src="assets/video/import_srt.mp4" preload="none" playsinline muted loop></video>
         </div>
         <div class="carousel-card card2 right" data-idx="1" tabindex="0">
-          <video class="feature-video" src="assets/video/dynamic_link.mp4" preload="auto" playsinline muted></video>
+          <video class="feature-video" data-src="assets/video/dynamic_link.mp4" preload="none" playsinline muted loop></video>
         </div>
         <div class="carousel-card card3 left" data-idx="2" tabindex="0">
-          <video class="feature-video" src="assets/video/text_boxes.mp4" preload="auto" playsinline muted></video>
+          <video class="feature-video" data-src="assets/video/text_boxes.mp4" preload="none" playsinline muted loop></video>
         </div>
       </div>
       <!-- Navigation overlay areas -->
@@ -169,40 +169,28 @@
     <!-- Banner 1: Marker Info -->
     <div class="animation-banner">
       <div class="banner-video-container">
-        <video class="banner-video" autoplay muted loop playsinline>
-          <source src="assets/video/markers_show.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-        </video>
+        <video class="banner-video" data-src="assets/video/markers_show.mp4" preload="none" muted loop playsinline></video>
       </div>
       <p class="banner-text">Markers show start, duration and text of every word.</p>
     </div>
     <!-- Banner 2: Precise Animation -->
     <div class="animation-banner">
       <div class="banner-video-container">
-        <video class="banner-video" autoplay muted loop playsinline>
-          <source src="assets/video/markers_duration.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-        </video>
+        <video class="banner-video" data-src="assets/video/markers_duration.mp4" preload="none" muted loop playsinline></video>
       </div>
       <p class="banner-text">Include pauses. Set layer duration independently.</p>
     </div>
     <!-- Banner 3: Auto Markers -->
     <div class="animation-banner">
       <div class="banner-video-container">
-        <video class="banner-video" autoplay muted loop playsinline>
-          <source src="assets/video/markers_reapply.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-        </video>
+        <video class="banner-video" data-src="assets/video/markers_reapply.mp4" preload="none" muted loop playsinline></video>
       </div>
       <p class="banner-text">1-click to (re)apply markers on any text layer.</p>
     </div>
     <!-- Banner 4: Editable Text -->
     <div class="animation-banner">
       <div class="banner-video-container">
-        <video class="banner-video" autoplay muted loop playsinline>
-          <source src="assets/video/markers_editable.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-        </video>
+        <video class="banner-video" data-src="assets/video/markers_editable.mp4" preload="none" muted loop playsinline></video>
       </div>
       <p class="banner-text">Every property remains fully editable. In bulk too.</p>
     </div>
@@ -219,13 +207,27 @@
   </div>
 
   <div class="youtube-embed-container">
-    <iframe 
-      src="https://www.youtube.com/embed/1SoU4Gc2f7w" 
-      title="YouTube video player" 
-      frameborder="0" 
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-      allowfullscreen>
-    </iframe>
+    <button
+      type="button"
+      class="youtube-facade"
+      data-video-id="1SoU4Gc2f7w"
+      aria-label="Play YouTube tutorial: Working with JSONs in Subs"
+    >
+      <img
+        class="youtube-thumb"
+        src="https://i.ytimg.com/vi/1SoU4Gc2f7w/maxresdefault.jpg"
+        alt="Subs by SkyPhy JSON workflow tutorial thumbnail"
+        loading="lazy"
+        decoding="async"
+        onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/1SoU4Gc2f7w/hqdefault.jpg';"
+      >
+      <span class="youtube-play-btn" aria-hidden="true">
+        <svg viewBox="0 0 68 48" width="68" height="48">
+          <path class="yt-play-bg" d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z"/>
+          <path class="yt-play-icon" d="M45 24L27 14v20"/>
+        </svg>
+      </span>
+    </button>
   </div>
 </section>
 
